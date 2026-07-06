@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ESSZENBIO — 商業模型與生態鏈結系統</title>
+    <!-- Google Fonts 實體加載，確保多端完美清晰渲染 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 豪華行動端圖標庫 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            900: '#0F2E23',
+                            800: '#174032',
+                            700: '#215443',
+                            100: '#E6EFEA',
+                            gold: '#D4AF37',
+                            goldlight: '#F4E8C1',
+                            charcoal: '#1E2229',
+                            cream: '#FDFBF7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #FAFAFB;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0F2E23 0%, #174032 100%);
+        }
+        .gold-border-glow:hover {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            border-color: #D4AF37;
+        }
+        .science-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out, opacity 0.4s ease-in-out;
+            opacity: 0;
+        }
+        .science-panel.open {
+            max-height: 1500px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .accordion-btn i.fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+        .accordion-btn.open i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+        @keyframes fillBar {
+            from { width: 0; }
+        }
+        .science-panel.open .stat-bar-fill {
+            animation: fillBar 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+    </style>
+</head>
+<body class="text-brand-charcoal antialiased">
+
+    <!-- Language Switcher -->
+    <div class="fixed top-4 right-4 md:top-8 md:right-8 z-50">
+        <select id="langSwitch" onchange="changeLanguage(this.value)" class="bg-brand-900/80 text-white text-sm font-bold border border-white/20 rounded-lg px-3 py-2 outline-none backdrop-blur-md cursor-pointer shadow-lg hover:bg-brand-900 transition-colors">
+            <option value="zh-TW">繁體中文</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="en">English</option>
+            <option value="vi">Tiếng Việt</option>
+            <option value="th">ไทย</option>
+        </select>
+    </div>
+
+    <!-- Premium Header / Hero Banner -->
+    <header class="gradient-bg text-white py-14 px-6 relative overflow-hidden pt-[calc(3.5rem+env(safe-area-inset-top))] md:pt-24">
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="space-y-4 md:max-w-2xl">
+                <span data-i18n="hero_tag" class="inline-block bg-brand-gold text-brand-900 font-extrabold px-3.5 py-1 rounded-full text-xs tracking-widest uppercase">
+                    商業模型與生態鏈結：實務與利潤體系
+                </span>
+                <h1 data-i18n="hero_title" class="text-3xl md:text-5xl font-black text-white leading-tight">
+                    ESSZENBIO <br>
+                    <span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">從技術代差到市場獲利的深度轉化</span>
+                </h1>
+                <p data-i18n="hero_desc" class="text-slate-200 text-sm md:text-base font-normal leading-relaxed">
+                    打破傳統化妝品壓貨痛點，透過「源+潤」基底與「高活性精華」的分離架構，以極少 SKU 現場「瞬時乳化」生成專屬護膚品。用透明可見的利潤公式，確保經銷商享有扎實的 25% 高毛利！
+                </p>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center w-full md:w-80 shrink-0 shadow-xl">
+                <p data-i18n="eco_title" class="text-brand-gold font-extrabold text-lg mb-1 tracking-wider">ESSZENBIO 生態系統</p>
+                <p data-i18n="eco_sub" class="text-slate-200 text-xs font-medium">三大科技與經營優勢</p>
+                <div class="mt-4 pt-4 border-t border-white/10 flex justify-around text-xs">
+                    <div>
+                        <span data-i18n="eco_b1_t" class="block text-xl font-bold text-white">仿生</span>
+                        <span data-i18n="eco_b1_s" class="text-slate-300 font-medium mt-0.5 block">角質滲透</span>
+                    </div>
+                    <div>
+                        <span data-i18n="eco_b2_t" class="block text-xl font-bold text-white">100K</span>
+                        <span data-i18n="eco_b2_s" class="text-slate-300 font-medium mt-0.5 block">入門儲值</span>
+                    </div>
+                    <div>
+                        <span data-i18n="eco_b3_t" class="block text-xl font-bold text-brand-gold">25%</span>
+                        <span data-i18n="eco_b3_s" class="text-slate-300 font-medium mt-0.5 block">紮實毛利</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tab -->
+    <div class="sticky top-0 bg-white shadow-md z-40 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 flex justify-around md:justify-start gap-8 py-4 text-sm font-bold text-slate-500 overflow-x-auto whitespace-nowrap custom-scrollbar">
+            <a href="#product-定位" data-i18n="nav_1" class="text-brand-900 border-b-2 border-brand-gold pb-1 px-1">產品機制與科學佐證</a>
+            <a href="#payment-解方" class="tw-only hover:text-brand-900 transition-colors pb-1 px-1">綠界20萬限制金流解方</a>
+            <a href="#profit-試算" data-i18n="nav_3" class="hover:text-brand-900 transition-colors pb-1 px-1">經銷/代理利潤試算器</a>
+            <a href="#compliance-稅務" class="tw-only hover:text-brand-900 transition-colors pb-1 px-1">合規稅務發票架構</a>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-4 md:px-6 py-12 space-y-16">
+
+        <!-- SECTION 1 -->
+        <section id="product-定位" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h2 data-i18n="sec1_title" class="text-2xl md:text-3xl font-extrabold text-brand-900">產品機制與科學佐證</h2>
+                    <p data-i18n="sec1_desc" class="text-slate-700 font-medium text-sm md:text-base mt-2">科學實證數據為基底，點擊下方「科學與配方解析」查看作用機轉與效能條狀圖。</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- ================= AQUA [源] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="p1_tag" class="absolute top-0 right-0 bg-brand-900 text-brand-gold text-xs px-3.5 py-1.5 rounded-bl-xl font-bold z-10">基底前鋒 (30ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="源.jpg" alt="源" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/E6EFEA/0F2E23?text=AQUA'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[源]</span>
+                                    <span class="text-sm font-bold text-slate-400">AQUA</span>
+                                </div>
+                                <span data-i18n="p1_func" class="bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded text-[10px]">解鎖角質·開啟通道</span>
+                            </div>
+                            <h3 data-i18n="p1_name" class="text-lg font-bold text-brand-900 mb-1">前導精華液</h3>
+                            <p data-i18n="p1_desc" class="text-[11px] text-slate-500 font-medium mb-3">油水乳化系統前鋒，負責修復地基，整理傳導通道。</p>
+                        </div>
+                        
+                        <button onclick="toggleAccordion('sci-p1')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p1" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-blue-50/50 p-2.5 rounded border border-blue-100">
+                                    <h4 data-i18n="p1_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-droplet text-blue-500 mr-1"></i> 解鎖角質僵局，仿生啟動先鋒</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p1_sci_l1"><strong>浸潤與捕捉：</strong>微分子玻尿酸利用極小分子量特性，迅速鑽入乾燥的細胞間隙。</li>
+                                        <li data-i18n="p1_sci_l2"><strong>滲透壓調節：</strong>AQUALANCE™ 進入角質層，調節細胞內外滲透平衡，促使細胞「主動吸水」。</li>
+                                        <li data-i18n="p1_sci_l3"><strong>開通傳導通道：</strong>配合甘草精粹沁涼修護，角質層從乾硬轉軟彈，將紊亂路徑整理為平滑滲透窗口。</li>
+                                    </ul>
+                                </div>
+                                <p data-i18n="p1_sci_sum" class="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-2 rounded"><strong>使命：</strong>確保隨後加入的每一滴 [潤] 或功效精華，都能跨越屏障障礙，精準抵達生理需求點。</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p1_bar1" class="text-slate-600 font-medium">角質柔軟度提升</span><span class="font-black text-brand-900">92%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-blue-400 h-1.5 rounded-full stat-bar-fill" style="width: 92%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p1_bar2" class="text-slate-600 font-medium">瞬時補水力</span><span class="font-black text-brand-900">98%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-cyan-500 h-1.5 rounded-full stat-bar-fill" style="width: 98%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p1_bar3" class="text-slate-600 font-medium text-brand-700">後續成分吸收倍率</span><span class="font-black text-brand-700">2.8x</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-brand-gold h-1.5 rounded-full stat-bar-fill relative" style="width: 95%"><div class="absolute inset-0 bg-white/30 animate-pulse"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="1680">NT$ 1,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= OLEA [潤] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="p2_tag" class="absolute top-0 right-0 bg-brand-900 text-brand-gold text-xs px-3.5 py-1.5 rounded-bl-xl font-bold z-10">基底結構 (30ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="潤.jpg" alt="潤" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/E6EFEA/0F2E23?text=OLEA'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[潤]</span>
+                                    <span class="text-sm font-bold text-slate-400">OLEA</span>
+                                </div>
+                                <span data-i18n="p2_func" class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded text-[10px]">脂質重塑·鎖水封存</span>
+                            </div>
+                            <h3 data-i18n="p2_name" class="text-lg font-bold text-brand-900 mb-1">前導精華油</h3>
+                            <p data-i18n="p2_desc" class="text-[11px] text-slate-500 font-medium mb-3">確保結構穩定的油。唯有屏障穩固，活性成分才能深層抵達。</p>
+                        </div>
+                        <button onclick="toggleAccordion('sci-p2')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p2" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-emerald-50/50 p-2.5 rounded border border-emerald-100">
+                                    <h4 data-i18n="p2_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> 仿生脂質重建，重塑磚牆屏障</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p2_sci_l1"><strong>親膚性融合：</strong>原生橄欖油具極佳生理相容性，迅速舖展，中和乾燥屏障表面張力。</li>
+                                        <li data-i18n="p2_sci_l2"><strong>脂質水泥填補：</strong>植物來源神經醯胺如「鎖扣」般，將鬆散角質層重新膠合。</li>
+                                        <li data-i18n="p2_sci_l3"><strong>琥珀色封存膜：</strong>形成微光保護膜，大幅降低經皮水分流失 (TEWL)。</li>
+                                    </ul>
+                                </div>
+                                <p data-i18n="p2_sci_sum" class="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-2 rounded"><strong>用法：</strong>與 [源] 在掌心揉搓 5–8 秒乳化後貼敷，掌溫催化油水融合，活性成分精準穿透。</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p2_bar1" class="text-slate-600 font-medium">屏障物理強度提升</span><span class="font-black text-brand-900">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-emerald-400 h-1.5 rounded-full stat-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p2_bar2" class="text-slate-600 font-medium">封存鎖水力</span><span class="font-black text-brand-900">92%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-teal-500 h-1.5 rounded-full stat-bar-fill" style="width: 92%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p2_bar3" class="text-slate-600 font-medium text-brand-700">水分流失降低率 (TEWL)</span><span class="font-black text-brand-700">68%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-brand-800 h-1.5 rounded-full stat-bar-fill" style="width: 68%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="1980">NT$ 1,980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= PLENA [丰] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="px_tag" class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="丰.jpg" alt="丰" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=PLENA'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[丰]</span>
+                                    <span class="text-sm font-bold text-slate-400">PLENA</span>
+                                </div>
+                                <span data-i18n="p3_func" class="bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded text-[10px]">賦活亮采·深層修護</span>
+                            </div>
+                            <h3 data-i18n="p3_name" class="text-lg font-bold text-brand-900 mb-1">蜜潤精華露</h3>
+                            <p data-i18n="p3_desc" class="text-[11px] text-slate-500 font-medium mb-3">透過生理接力機制，實現由內而外的鮮活感。</p>
+                        </div>
+                        <button onclick="toggleAccordion('sci-p3')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p3" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-amber-50/50 p-2.5 rounded border border-amber-100">
+                                    <h4 data-i18n="p3_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-bolt text-amber-500 mr-1"></i> 生理接力賽：精準導航修護</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p3_sci_l1"><strong>深層賦活核心：</strong>在「仿生通道」中，高能精華無阻穿越表皮，直達基底。</li>
+                                        <li data-i18n="p3_sci_l2"><strong>緊密連結強化：</strong>黃金王漿酸啟動修復，提升細胞緊密連結表現，從根源提升防禦力。</li>
+                                        <li data-i18n="p3_sci_l3"><strong>應激中和：</strong>沙棘多酚中和環境氧化壓力。</li>
+                                    </ul>
+                                </div>
+                                <p data-i18n="p3_sci_sum" class="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-2 rounded"><strong>核心成分：</strong>黃金王漿酸 · 水解蜂王漿小分子胜肽 · 沙棘全果萃取。</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p3_bar1" class="text-slate-600 font-medium">滲透路徑開通率</span><span class="font-black text-brand-900">92%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-amber-400 h-1.5 rounded-full stat-bar-fill" style="width: 92%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p3_bar2" class="text-slate-600 font-medium">屏障結構修復率</span><span class="font-black text-brand-900">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-orange-400 h-1.5 rounded-full stat-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p3_bar3" class="text-slate-600 font-medium text-brand-700">深層賦活效率</span><span class="font-black text-brand-700">2.5X</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-brand-gold h-1.5 rounded-full stat-bar-fill relative" style="width: 90%"><div class="absolute inset-0 bg-white/30 animate-pulse"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="3680">NT$ 3,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= ROSIDA [澤] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="px_tag" class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="澤.jpg" alt="澤" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=ROSIDA'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[澤]</span>
+                                    <span class="text-sm font-bold text-slate-400">ROSIDA</span>
+                                </div>
+                                <span data-i18n="p4_func" class="bg-cyan-50 text-cyan-700 font-bold px-2 py-0.5 rounded text-[10px]">澄淨透亮·雙效淨白</span>
+                            </div>
+                            <h3 data-i18n="p4_name" class="text-lg font-bold text-brand-900 mb-1">水漾精華露</h3>
+                            <p data-i18n="p4_desc" class="text-[11px] text-slate-500 font-medium mb-3">深層抑制與表層重建聯手，實現肌膚水漾發光感。</p>
+                        </div>
+                        <button onclick="toggleAccordion('sci-p4')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p4" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-cyan-50/50 p-2.5 rounded border border-cyan-100">
+                                    <h4 data-i18n="p4_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> 雙效澄淨透亮接力</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p4_sci_l1"><strong>傳明酸天然抑黑：</strong>直達基底層，從源頭穩定膚色，抑制黑色素活動。</li>
+                                        <li data-i18n="p4_sci_l2"><strong>王漿酸結構強化：</strong>強化細胞緊密連結 (TJs)，確保充分吸收，達成深層修護。</li>
+                                    </ul>
+                                </div>
+                                <p data-i18n="p4_sci_sum" class="text-[10px] text-slate-500 leading-relaxed bg-slate-50 p-2 rounded"><strong>用法：</strong>掌心取 源+潤各適量(1:1)，滴入 1-2 滴澤精華，揉搓乳化，由內向外輕推。</p>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p4_bar1" class="text-slate-600 font-medium">黑色素穩定率</span><span class="font-black text-brand-900">95%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-cyan-400 h-1.5 rounded-full stat-bar-fill" style="width: 95%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p4_bar2" class="text-slate-600 font-medium">屏障透亮能級</span><span class="font-black text-brand-900">91%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-blue-300 h-1.5 rounded-full stat-bar-fill" style="width: 91%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p4_bar3" class="text-slate-600 font-medium text-brand-700">傳明酸滲透增幅</span><span class="font-black text-brand-700">2.4X</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-brand-gold h-1.5 rounded-full stat-bar-fill relative" style="width: 85%"><div class="absolute inset-0 bg-white/30 animate-pulse"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="2980">NT$ 2,980</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= Qi [炁] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="px_tag" class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="炁.jpg" alt="炁" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=Qi'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[炁]</span>
+                                    <span class="text-sm font-bold text-slate-400">Qi</span>
+                                </div>
+                                <span data-i18n="p5_func" class="bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded text-[10px]">時光修護·撫平紋理</span>
+                            </div>
+                            <h3 data-i18n="p5_name" class="text-lg font-bold text-brand-900 mb-1">臻萃精華露</h3>
+                            <p data-i18n="p5_desc" class="text-[11px] text-slate-500 font-medium mb-3">雙胜肽協同機制，從結構根源解決細紋與鬆弛。</p>
+                        </div>
+                        <button onclick="toggleAccordion('sci-p5')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p5" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-purple-50/50 p-2.5 rounded border border-purple-100">
+                                    <h4 data-i18n="p5_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-dna text-purple-500 mr-1"></i> 雙胜肽精準修護系統</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p5_sci_l1"><strong>肌底環境穩定：</strong>人參皂苷CK水解微分子胜肽，微小分子輕易穿透通道，改善膚質。</li>
+                                        <li data-i18n="p5_sci_l2"><strong>深層結構修護：</strong>專利 Matrixyl 五胜肽直達基底連接處，傳遞自建修護訊號。</li>
+                                        <li data-i18n="p5_sci_l3"><strong>協同效益：</strong>維持穩定與深層支撐並進，強化結構彈性表現。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p5_bar1" class="text-slate-600 font-medium">結構支撐穩定率</span><span class="font-black text-brand-900">92%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-purple-400 h-1.5 rounded-full stat-bar-fill" style="width: 92%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p5_bar2" class="text-slate-600 font-medium">紋理改善度</span><span class="font-black text-brand-900">88%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-pink-400 h-1.5 rounded-full stat-bar-fill" style="width: 88%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p5_bar3" class="text-slate-600 font-medium text-brand-700">胜肽滲透增幅</span><span class="font-black text-brand-700">2.6X</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-brand-gold h-1.5 rounded-full stat-bar-fill relative" style="width: 92%"><div class="absolute inset-0 bg-white/30 animate-pulse"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="3680">NT$ 3,680</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= AUREA [蘊] ================= -->
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 gold-border-glow relative flex flex-col group">
+                    <div data-i18n="px_tag" class="absolute top-0 right-0 bg-brand-gold text-brand-900 text-xs px-3.5 py-1.5 rounded-bl-xl font-extrabold z-10">高端活性 (15ml)</div>
+                    <div class="h-48 bg-brand-100 overflow-hidden relative flex items-center justify-center rounded-t-2xl">
+                        <img src="蘊.jpg" alt="蘊" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/400x300/F4E8C1/0F2E23?text=AUREA'">
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-baseline gap-2">
+                                    <span class="text-2xl font-black text-brand-gold">[蘊]</span>
+                                    <span class="text-sm font-bold text-slate-400">AUREA</span>
+                                </div>
+                                <span data-i18n="p6_func" class="bg-orange-50 text-orange-700 font-bold px-2 py-0.5 rounded text-[10px]">鎏光滋養·脂質補給</span>
+                            </div>
+                            <h3 data-i18n="p6_name" class="text-lg font-bold text-brand-900 mb-1">鎏光潤澤精華油</h3>
+                            <p data-i18n="p6_desc" class="text-[11px] text-slate-500 font-medium mb-3">針對極乾缺損肌膚，鎖住歲月潤澤，重現琥珀光輝。</p>
+                        </div>
+                        <button onclick="toggleAccordion('sci-p6')" class="accordion-btn w-full flex items-center justify-between bg-slate-50 hover:bg-brand-50 border border-slate-200 text-brand-900 px-3 py-2.5 rounded-lg font-bold text-xs transition-colors mt-2">
+                            <span><i class="fa-solid fa-microscope text-brand-700 mr-1.5"></i> <span data-i18n="sci_btn">科學實證與機轉解析</span></span>
+                            <i class="fa-solid fa-chevron-down text-brand-700"></i>
+                        </button>
+                        <div id="sci-p6" class="science-panel px-1 space-y-4">
+                            <div class="space-y-2">
+                                <div class="bg-orange-50/50 p-2.5 rounded border border-orange-100">
+                                    <h4 data-i18n="p6_sci_t1" class="text-[11px] font-extrabold text-brand-900 mb-1"><i class="fa-solid fa-leaf text-orange-500 mr-1"></i> 深層脂質補給機制</h4>
+                                    <ul class="text-[11px] text-slate-700 space-y-1.5 list-disc pl-4 marker:text-brand-gold">
+                                        <li data-i18n="p6_sci_l1"><strong>極致補給：</strong>沙棘 Omega-7 珍稀脂肪酸，精準補充因乾旱流失的細胞間脂質。</li>
+                                        <li data-i18n="p6_sci_l2"><strong>隱形保護膜：</strong>植物固醇封鎖補充成效，賦予長效深層滋養。</li>
+                                        <li data-i18n="p6_sci_l3"><strong>琥珀光澤：</strong>天然抗氧化能量讓熟齡肌膚散發溫潤健康光輝。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 space-y-2">
+                                <span class="text-[11px] font-extrabold text-brand-900 block flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chart-bar text-brand-gold"></i> <span data-i18n="sci_proof">功效提升實證</span>
+                                </span>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p6_bar1" class="text-slate-600 font-medium">細胞間脂質補充率</span><span class="font-black text-brand-900">93%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-orange-500 h-1.5 rounded-full stat-bar-fill" style="width: 93%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p6_bar2" class="text-slate-600 font-medium">深層滋潤抵達效能</span><span class="font-black text-brand-900">88%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-amber-600 h-1.5 rounded-full stat-bar-fill" style="width: 88%"></div></div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px] mb-0.5">
+                                        <span data-i18n="p6_bar3" class="text-slate-600 font-medium text-brand-700">鎖水保護效率</span><span class="font-black text-brand-700">85%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden"><div class="bg-yellow-500 h-1.5 rounded-full stat-bar-fill" style="width: 85%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 mt-auto border-t border-gray-100 flex justify-between items-baseline">
+                            <span data-i18n="msrp_label" class="text-slate-500 font-bold text-xs">建議 MSRP</span>
+                            <span class="dynamic-price text-xl font-black text-brand-900" data-base="2980">NT$ 2,980</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-brand-900 text-white p-6 md:p-8 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 shadow-lg">
+                <div class="space-y-2">
+                    <h4 data-i18n="vp_title" class="text-lg font-extrabold text-brand-gold">分離式乳化架構：1＋1 ＞ 10</h4>
+                    <p data-i18n="vp_desc" class="text-slate-100 text-sm md:text-base font-normal max-w-xl leading-relaxed">
+                        傳統品牌必須針對各種膚況庫存數十種乳液。ESSZENBIO 僅需維持「源」與「潤」兩大基底，配合四款針對性活性精華，消費者現場瞬時乳化，極大化經銷商 SKU 效率！
+                    </p>
+                </div>
+                <div class="bg-white/10 p-5 rounded-xl text-center w-full md:w-auto shrink-0 border border-white/10 backdrop-blur-sm">
+                    <span data-i18n="vp_box1" class="text-xs text-brand-goldlight font-bold block">經銷商 SKU 庫存比</span>
+                    <span class="text-4xl font-black text-brand-gold block my-2">↓ 80%</span>
+                    <span data-i18n="vp_box3" class="text-[11px] bg-red-500/80 text-white px-3 py-1 rounded-full font-bold">大幅釋放流動資金</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2 (TW ONLY) -->
+        <section id="payment-解方" class="tw-only scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-900">
+                    經銷商個人收款 20 萬限制：中央金流安全鏈
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">針對台灣綠界 (ECPay) 個人銷售額限制，我們在法規與機制上做了精妙的代收代付自動分流，讓經銷商無限放大營業額。</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                <div class="space-y-6 flex flex-col justify-between">
+                    <div class="bg-red-50 border-l-4 border-red-500 p-5 rounded-r-xl space-y-2.5 shadow-sm">
+                        <h4 class="font-extrabold text-red-900 text-sm md:text-base flex items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-red-600 text-lg"></i>
+                            傳統經銷商自行架站收款的巨大痛點：
+                        </h4>
+                        <ul class="text-xs md:text-sm text-slate-800 space-y-1.5 list-disc pl-5 font-medium">
+                            <li>綠界等第三方金流，個人帳號每年/每季收款<strong>上限僅 20 萬元新台幣</strong>，一旦業績起飛將立即卡死無法收款。</li>
+                            <li>個人申報營所稅、一時貿易所得程序複雜，稍有不慎面臨國稅局補稅與高額罰款。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-brand-900 text-white p-6 rounded-2xl space-y-4 border border-brand-800 shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-10 -top-10 w-32 h-32 bg-brand-700/30 rounded-full blur-2xl"></div>
+                        <h4 class="font-bold text-brand-gold text-sm flex items-center gap-2 relative z-10">
+                            <span class="w-1.5 h-4 bg-brand-gold inline-block"></span>
+                            實務雙軌金流分配模型 (以源 MSRP 1,680 為例)
+                        </h4>
+                        <!-- Path 1 Grid -->
+                        <div class="space-y-2 relative z-10">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] bg-brand-700 text-brand-goldlight px-2.5 py-0.5 rounded font-extrabold">模式一：實體進貨自發貨</span>
+                                <span class="text-[10px] text-slate-300 font-bold">賺取 25% 完整毛利</span>
+                            </div>
+                            <div class="grid grid-cols-5 gap-2 text-center text-[11px] text-white font-bold">
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">消費者付</span><span class="block text-white mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">代理商代收</span><span class="block text-brand-gold mt-1">$1,680</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">平台費10%</span><span class="block text-emerald-400 mt-1">$168</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">撥回利潤</span><span class="block text-green-400 mt-1">$1,512</span>
+                                </div>
+                                <div class="bg-white/5 p-2 rounded border border-white/10">
+                                    <span class="block text-[8px] text-slate-300 font-medium">淨利潤</span><span class="block text-brand-goldlight mt-1">$302</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-md flex flex-col justify-between">
+                    <h4 class="font-bold text-brand-900 text-sm border-b pb-3 mb-4">金流運作與對帳結算流程</h4>
+                    <div class="space-y-4 relative">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-brand-gold text-brand-900 font-extrabold text-xs flex items-center justify-center shrink-0">1</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">消費者下單購買</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">款項匯入<strong>代理商法人綠界金流</strong>。</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-3 top-6 w-0.5 h-12 bg-gray-200"></div>
+                        <div class="flex items-start gap-3 pt-4">
+                            <div class="w-6 h-6 rounded-full bg-brand-900 text-white font-extrabold text-xs flex items-center justify-center shrink-0">2</div>
+                            <div>
+                                <h5 class="font-extrabold text-xs md:text-sm text-brand-900">撥款至經銷商</h5>
+                                <p class="text-xs text-slate-700 font-medium mt-0.5">實體進貨撥回<strong>本金+25%毛利</strong>。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 經銷商 & 代理商利潤試算器 -->
+        <section id="profit-試算" class="scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 data-i18n="sec3_title" class="text-2xl md:text-3xl font-extrabold text-brand-900">經銷商雙軌利潤實戰模擬器</h2>
+                <p data-i18n="sec3_desc" class="text-slate-700 font-medium text-sm md:text-base mt-2">自由切換【實體備貨】或【無本代發】，清晰拆解每一塊錢流向：</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-md lg:col-span-6 space-y-6">
+                    <div class="border-b pb-4">
+                        <h4 data-i18n="s3_step1" class="font-extrabold text-brand-900 text-base mb-3">步驟一：選擇合作階段</h4>
+                        <div class="grid grid-cols-1 gap-3">
+                            <button onclick="selectPhase('p1')" id="btn-p1" class="phase-btn p-4 rounded-xl border-2 text-left transition-all duration-200 border-brand-gold bg-brand-100/50 relative overflow-hidden">
+                                <span data-i18n="s3_b1_t" class="block font-black text-sm text-brand-900 relative z-10">1. 實體進貨模式 (首批與再進貨)</span>
+                                <span data-i18n="s3_b1_d" class="text-xs text-slate-700 mt-1 block font-medium relative z-10">自行承擔進貨成本<br>結算撥回：您的進貨本金 + 實打實 25% 毛利</span>
+                            </button>
+                            <button onclick="selectPhase('p2b')" id="btn-p2b" class="phase-btn p-4 rounded-xl border-2 text-left transition-all duration-200 border-gray-100 hover:border-brand-gold/50 relative overflow-hidden">
+                                <span data-i18n="s3_b2_t" class="block font-black text-sm text-brand-900 relative z-10">2. 無本代發模式 (零囤貨)</span>
+                                <span data-i18n="s3_b2_d" class="text-xs text-slate-700 mt-1 block font-medium relative z-10">免壓資金、免包貨出貨<br>扣除成本的10%作為代理商後勤費，其餘全拿！</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 data-i18n="s3_step2" class="font-extrabold text-brand-900 text-base">步驟二：調整預期銷售數量</h4>
+                            <div class="flex gap-2">
+                                <button onclick="resetToStandardSet(1)" data-i18n="s3_btn_test" class="text-xs text-brand-900 bg-brand-100 hover:bg-brand-200 px-4 py-1.5 rounded-full font-bold transition-colors">單套測試</button>
+                                <button onclick="resetToStandardSet(8.18)" data-i18n="s3_btn_100k" class="text-xs text-white bg-brand-900 hover:bg-brand-800 px-4 py-1.5 rounded-full font-bold transition-colors shadow-md">標準進貨量</button>
+                            </div>
+                        </div>
+                        <div class="space-y-3 overflow-y-auto pr-2 custom-scrollbar" style="max-height: 420px;" id="product-list-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 lg:col-span-6">
+                    <div class="bg-brand-900 text-white rounded-2xl p-6 shadow-xl space-y-5 relative overflow-hidden border border-brand-800">
+                        <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-brand-700/20 rounded-full blur-2xl"></div>
+                        
+                        <h4 class="font-extrabold text-brand-gold text-lg border-b border-white/10 pb-3 flex items-center justify-between tracking-wide relative z-10">
+                            <span data-i18n="c_title">利潤公式揭密</span>
+                            <span id="label-active-phase" class="text-[10px] bg-brand-gold text-brand-900 px-2 py-0.5 rounded font-black">實體進貨模式</span>
+                        </h4>
+
+                        <div class="space-y-4 text-sm font-medium relative z-10">
+                            <div class="flex justify-between items-center bg-white/5 p-2 rounded">
+                                <span data-i18n="c_1" class="text-slate-300 text-xs">① 終端消費者總支付 (MSRP)</span>
+                                <span class="font-black text-white text-base font-mono" id="calc-raw-msrp">0</span>
+                            </div>
+
+                            <div class="flex justify-between items-center text-slate-300 px-2">
+                                <div>
+                                    <span data-i18n="c_2" class="block">② 扣除：平台雲端系統費</span>
+                                    <span data-i18n="c_2_s" class="text-[10px] text-slate-400 font-mono">MSRP × 10% (代理代收轉付)</span>
+                                </div>
+                                <span class="font-mono text-brand-goldlight text-sm" id="calc-platform-fee">- 0</span>
+                            </div>
+
+                            <div class="flex justify-between items-center text-slate-300 px-2 border-b border-white/10 pb-2">
+                                <div><span data-i18n="c_net" class="block font-bold text-white">可分配利潤池 (① - ②)</span></div>
+                                <span class="font-mono text-white text-sm font-bold" id="calc-net-pool">0</span>
+                            </div>
+
+                            <div class="flex justify-between items-center text-slate-300 px-2 pt-2" id="row-goods-cost">
+                                <div>
+                                    <span data-i18n="c_3" class="block">③ 經銷商進貨成本</span>
+                                    <span data-i18n="c_3_s" class="text-[10px] text-slate-400 font-mono">利潤池 / 1.25</span>
+                                </div>
+                                <span class="font-mono text-white text-sm" id="calc-goods-cost">0</span>
+                            </div>
+
+                            <div class="flex justify-between items-center text-slate-300 px-2">
+                                <div>
+                                    <span data-i18n="c_4" class="block font-bold text-green-300">④ 經銷商紮實毛利 (25%)</span>
+                                    <span data-i18n="c_4_s" class="text-[10px] text-green-400/70 font-mono">利潤池 - 進貨成本</span>
+                                </div>
+                                <span class="font-mono text-green-300 text-lg font-black" id="calc-base-profit">+ 0</span>
+                            </div>
+
+                            <div class="flex justify-between items-center text-slate-300 hidden bg-red-900/30 -mx-4 px-4 py-2 mt-2 border border-red-800/50 rounded" id="row-agent-op-fee">
+                                <div>
+                                    <span data-i18n="c_5" class="block text-red-300 font-bold">無本代發：代理後勤費</span>
+                                    <span data-i18n="c_5_s" class="text-[10px] text-red-300/70 font-mono">經銷進貨成本 × 10%</span>
+                                </div>
+                                <span class="font-mono text-red-300 text-sm font-bold" id="calc-agent-op-fee">- 0</span>
+                            </div>
+
+                            <div class="mt-4 p-4 bg-black/20 rounded-xl border border-white/5 space-y-3 shadow-inner">
+                                <div class="flex justify-between items-baseline" id="row-payout">
+                                    <span class="block text-xs text-brand-goldlight font-extrabold" id="label-payout-desc">代理商撥付總額</span>
+                                    <span class="text-xl font-black text-brand-gold font-mono" id="calc-payout-amt">0</span>
+                                </div>
+
+                                <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                    <div><span class="block text-sm text-white font-extrabold" id="label-net-profit-title">您的實際入袋淨賺</span></div>
+                                    <span class="text-3xl font-black text-green-400 font-mono drop-shadow-md" id="calc-net-profit">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4 (TW ONLY) -->
+        <section id="compliance-稅務" class="tw-only scroll-mt-20 space-y-8">
+            <div class="text-center md:text-left border-l-4 border-brand-gold pl-4">
+                <h2 class="text-2xl md:text-3xl font-extrabold text-brand-900">
+                    國稅局合規稅務與發票流動
+                </h2>
+                <p class="text-slate-700 font-medium text-sm md:text-base mt-2">杜絕「重複課稅」風險，ESSZENBIO 設計了完整的受託代銷發票開立路徑。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="flex items-center gap-3 border-b pb-3">
+                        <span class="bg-brand-100 text-brand-900 font-extrabold px-2.5 py-1 rounded text-xs">實體進貨模式發票流</span>
+                    </div>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-3 font-medium mt-4">
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>經銷商進貨：</strong>支付 10 萬時，代理商開立 <strong>10 萬（含稅）三聯式發票</strong>。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>消費者下單：</strong>代理商開立 <strong>MSRP 全額 B2C 發票</strong>給消費者。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>撥款結算：</strong>經銷商開立 <strong>等額三聯式發票</strong>（品名：代銷結算款）給代理商沖銷。</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group">
+                    <div class="flex items-center gap-3 border-b pb-3">
+                        <span class="bg-brand-goldlight text-brand-900 font-extrabold px-2.5 py-1 rounded text-xs">無本代發模式發票流</span>
+                    </div>
+                    <ul class="text-xs md:text-sm text-slate-700 space-y-3 font-medium mt-4">
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>消費者下單：</strong>代理商開立 <strong>MSRP 全額 B2C 發票</strong>給消費者。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>佣金撥付：</strong>代理商撥付經銷商銷售無本淨利潤。</span></li>
+                        <li class="flex items-start gap-2"><span class="text-brand-gold font-bold">✔</span><span><strong>憑證開立：</strong><br>• 行號：開立 <strong>淨佣金三聯發票</strong>（銷售推廣佣金）。<br>• 個人：申報<strong>「個人執行業務所得（9A-50 佣金）」</strong>。</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="gradient-bg text-white rounded-3xl p-8 md:p-12 text-center space-y-6 relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 w-48 h-48 bg-brand-gold/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -right-10 w-48 h-48 bg-brand-gold/10 rounded-full blur-2xl"></div>
+            <div class="max-w-xl mx-auto space-y-4 relative z-10">
+                <h3 data-i18n="sec5_title" class="text-2xl md:text-4xl font-extrabold text-brand-goldlight">即刻加入，搶佔綠能動態護膚藍海</h3>
+                <p data-i18n="sec5_desc" class="text-sm md:text-base text-slate-200">不論您是實體沙龍業主、美容創業家，ESSZENBIO 的透明分潤與中央金流將是您最堅實的後盾。</p>
+                <div class="pt-4 flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="showContactModal()" data-i18n="sec5_btn" class="bg-brand-gold hover:bg-brand-gold/90 text-brand-900 font-bold px-8 py-3 rounded-full text-sm transition-all shadow-lg hover:shadow-brand-gold/20 min-h-[44px]">聯繫品牌招商團隊</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-brand-900 text-slate-400 py-10 px-6 border-t border-brand-800 text-center">
+        <div class="max-w-6xl mx-auto space-y-3">
+            <p class="text-white font-extrabold tracking-wide text-sm">ESSZENBIO</p>
+            <p data-i18n="footer_copy" class="text-xs">© 2026 ESSZENBIO 生醫科技股份有限公司. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL -->
+    <div id="contact-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden transition-all">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full mx-4 space-y-6 text-center shadow-2xl relative">
+            <button onclick="hideContactModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-xl leading-none">&times;</button>
+            <div class="w-14 h-14 rounded-full bg-brand-100 text-brand-900 flex items-center justify-center mx-auto text-2xl font-black">✓</div>
+            <div class="space-y-2">
+                <h4 data-i18n="modal_title" class="font-extrabold text-brand-900 text-lg">品牌諮詢專案已啟動</h4>
+                <p data-i18n="modal_desc" class="text-xs text-gray-500">招商團隊將於 24 小時內與您聯繫，提供專屬合規加盟合約範本。</p>
+            </div>
+            <button onclick="hideContactModal()" data-i18n="modal_btn" class="w-full bg-brand-900 text-white font-bold py-3 rounded-xl text-sm hover:bg-brand-800 transition-colors">確認</button>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT -->
+    <script>
+        // --- TRANSLATION DICTIONARY (Fully restored and translated) ---
+        const i18n = {
+            'zh-TW': {
+                'hero_tag': '商業模型與生態鏈結：實務與利潤體系',
+                'hero_title': 'ESSZENBIO <br><span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">從技術代差到市場獲利的深度轉化</span>',
+                'hero_desc': '打破傳統化妝品壓貨痛點，透過「源+潤」基底與「高活性精華」的分離架構，以極少 SKU 現場「瞬時乳化」生成專屬護膚品。用透明可見的利潤公式，確保經銷商享有扎實的 25% 高毛利！',
+                'eco_title': 'ESSZENBIO 生態系統', 'eco_sub': '三大科技與經營優勢',
+                'eco_b1_t': '仿生', 'eco_b1_s': '角質滲透', 'eco_b2_t': '100K', 'eco_b2_s': '入門儲值', 'eco_b3_t': '25%', 'eco_b3_s': '紮實毛利',
+                'nav_1': '1. 產品機制與科學佐證', 'nav_3': '3. 經銷/代理利潤試算器',
+                'sec1_title': '產品機制與科學佐證', 'sec1_desc': '科學實證數據為基底，點擊下方「科學與配方解析」查看作用機轉與效能條狀圖。',
+                'sci_btn': '科學實證與機轉解析', 'sci_proof': '功效提升實證', 'msrp_label': '建議 MSRP',
+                'p1_tag': '基底前鋒 (30ml)', 'p1_func': '解鎖角質·開啟通道', 'p1_name': '前導精華液', 'p1_desc': '油水乳化系統前鋒，負責修復地基，整理傳導通道。',
+                'p1_sci_t1': '<i class="fa-solid fa-droplet text-blue-500 mr-1"></i> 解鎖角質僵局，仿生啟動先鋒', 
+                'p1_sci_l1': '<strong>浸潤與捕捉：</strong>微分子玻尿酸利用極小分子量特性，迅速鑽入乾燥的細胞間隙。', 
+                'p1_sci_l2': '<strong>滲透壓調節：</strong>AQUALANCE™ 進入角質層，調節細胞內外滲透平衡，促使細胞「主動吸水」。', 
+                'p1_sci_l3': '<strong>開通傳導通道：</strong>配合甘草精粹沁涼修護，角質層從乾硬轉軟彈，將紊亂路徑整理為平滑滲透窗口。',
+                'p1_sci_sum': '<strong>使命：</strong>確保隨後加入的每一滴 [潤] 或功效精華，都能跨越屏障障礙，精準抵達生理需求點。',
+                'p1_bar1': '角質柔軟度提升', 'p1_bar2': '瞬時補水力', 'p1_bar3': '後續成分吸收倍率',
+
+                'p2_tag': '基底結構 (30ml)', 'p2_func': '脂質重塑·鎖水封存', 'p2_name': '前導精華油', 'p2_desc': '確保結構穩定的油。唯有屏障穩固，活性成分才能深層抵達。',
+                'p2_sci_t1': '<i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> 仿生脂質重建，重塑磚牆屏障', 
+                'p2_sci_l1': '<strong>親膚性融合：</strong>原生橄欖油具極佳生理相容性，迅速舖展，中和乾燥屏障表面張力。', 
+                'p2_sci_l2': '<strong>脂質水泥填補：</strong>植物來源神經醯胺如「鎖扣」般，將鬆散角質層重新膠合。', 
+                'p2_sci_l3': '<strong>琥珀色封存膜：</strong>形成微光保護膜，大幅降低經皮水分流失 (TEWL)。',
+                'p2_sci_sum': '<strong>用法：</strong>與 [源] 在掌心揉搓 5–8 秒乳化後貼敷，掌溫催化油水融合，活性成分精準穿透。', 
+                'p2_bar1': '屏障物理強度提升', 'p2_bar2': '封存鎖水力', 'p2_bar3': '水分流失降低率 (TEWL)',
+
+                'px_tag': '高端活性 (15ml)',
+                'p3_func': '賦活亮采·深層修護', 'p3_name': '蜜潤精華露', 'p3_desc': '透過生理接力機制，實現由內而外的鮮活感。',
+                'p3_sci_t1': '<i class="fa-solid fa-bolt text-amber-500 mr-1"></i> 生理接力賽：精準導航修護', 
+                'p3_sci_l1': '<strong>深層賦活核心：</strong>在「仿生通道」中，高能精華無阻穿越表皮，直達基底。',
+                'p3_sci_l2': '<strong>緊密連結強化：</strong>黃金王漿酸啟動修復，提升細胞緊密連結表現，從根源提升防禦力。',
+                'p3_sci_l3': '<strong>應激中和：</strong>沙棘多酚中和環境氧化壓力。',
+                'p3_sci_sum': '<strong>核心成分：</strong>黃金王漿酸 · 水解蜂王漿小分子胜肽 · 沙棘全果萃取。',
+                'p3_bar1': '滲透路徑開通率', 'p3_bar2': '屏障結構修復率', 'p3_bar3': '深層賦活效率',
+
+                'p4_func': '澄淨透亮·雙效淨白', 'p4_name': '水漾精華露', 'p4_desc': '深層抑制與表層重建聯手，實現肌膚水漾發光感。',
+                'p4_sci_t1': '<i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> 雙效澄淨透亮接力', 
+                'p4_sci_l1': '<strong>傳明酸天然抑黑：</strong>直達基底層，從源頭穩定膚色，抑制黑色素活動。',
+                'p4_sci_l2': '<strong>王漿酸結構強化：</strong>強化細胞緊密連結 (TJs)，確保充分吸收，達成深層修護。',
+                'p4_sci_sum': '<strong>用法：</strong>掌心取 源+潤各適量(1:1)，滴入 1-2 滴澤精華，揉搓乳化，由內向外輕推。',
+                'p4_bar1': '黑色素穩定率', 'p4_bar2': '屏障透亮能級', 'p4_bar3': '傳明酸滲透增幅',
+
+                'p5_func': '時光修護·撫平紋理', 'p5_name': '臻萃精華露', 'p5_desc': '雙胜肽協同機制，從結構根源解決細紋與鬆弛。',
+                'p5_sci_t1': '<i class="fa-solid fa-dna text-purple-500 mr-1"></i> 雙胜肽精準修護系統', 
+                'p5_sci_l1': '<strong>肌底環境穩定：</strong>人參皂苷CK水解微分子胜肽，微小分子輕易穿透通道，改善膚質。',
+                'p5_sci_l2': '<strong>深層結構修護：</strong>專利 Matrixyl 五胜肽直達基底連接處，傳遞自建修護訊號。',
+                'p5_sci_l3': '<strong>協同效益：</strong>維持穩定與深層支撐並進，強化結構彈性表現。',
+                'p5_bar1': '結構支撐穩定率', 'p5_bar2': '紋理改善度', 'p5_bar3': '胜肽滲透增幅',
+
+                'p6_func': '鎏光滋養·脂質補給', 'p6_name': '鎏光潤澤精華油', 'p6_desc': '針對極乾缺損肌膚，鎖住歲月潤澤，重現琥珀光輝。',
+                'p6_sci_t1': '<i class="fa-solid fa-leaf text-orange-500 mr-1"></i> 深層脂質補給機制', 
+                'p6_sci_l1': '<strong>極致補給：</strong>沙棘 Omega-7 珍稀脂肪酸，精準補充因乾旱流失的細胞間脂質。',
+                'p6_sci_l2': '<strong>隱形保護膜：</strong>植物固醇封鎖補充成效，賦予長效深層滋養。',
+                'p6_sci_l3': '<strong>琥珀光澤：</strong>天然抗氧化能量讓熟齡肌膚散發溫潤健康光輝。',
+                'p6_bar1': '細胞間脂質補充率', 'p6_bar2': '深層滋潤抵達效能', 'p6_bar3': '鎖水保護效率',
+
+                'vp_title': '分離式乳化架構：1＋1 ＞ 10', 
+                'vp_desc': '傳統品牌必須針對各種膚況庫存數十種乳液，造成經銷商沈重庫存與過期風險。ESSZENBIO 僅需維持<strong>「源」</strong>與<strong>「潤」</strong>兩大基底，配合四款針對性<strong>活性精華</strong>，消費者現場瞬時乳化，極大化經銷商 SKU 效率！',
+                'vp_box1': '經銷商 SKU 庫存比', 'vp_box3': '大幅釋放流動資金',
+                'sec3_title': '經銷商雙軌利潤實戰模擬器', 'sec3_desc': '自由切換【實體備貨】或【無本代發】，清晰拆解每一塊錢流向：',
+                's3_step1': '步驟一：選擇合作階段',
+                's3_b1_t': '1. 實體進貨模式 (首批與再進貨)', 's3_b1_d': '自行承擔進貨成本<br>結算撥回：您的進貨本金 + 實打實 25% 毛利',
+                's3_b2_t': '2. 無本代發模式 (零囤貨)', 's3_b2_d': '免壓資金、免包貨出貨<br>扣除成本的10%作為代理商後勤費，其餘全拿！',
+                's3_step2': '步驟二：調整預期銷售數量', 's3_btn_test': '單套測試', 's3_btn_100k': '標準進貨量',
+                'c_title': '利潤公式揭密',
+                'phase1_label': '實體進貨模式', 'phase2_label': '無本代發模式',
+                'c_1': '① 終端消費者總支付 (MSRP)', 'c_2': '② 扣除：平台雲端系統費', 'c_2_s': 'MSRP × 10% (代理代收轉付)',
+                'c_net': '可分配利潤池 (① - ②)', 'c_3': '③ 經銷商進貨成本', 'c_3_s': '利潤池 / 1.25',
+                'c_4': '④ 經銷商紮實毛利 (25%)', 'c_4_s': '利潤池 - 進貨成本', 'c_5': '無本代發：代理後勤費', 'c_5_s': '經銷進貨成本 × 10%',
+                'payout_desc1': '撥付總額 (退本金 + 25% 毛利)', 'payout_desc2': '無本實拿淨撥款 (已扣物流費)',
+                'net_title1': '經銷商進銷毛利 (實拿)', 'net_title2': '經銷商純利潤 (無本淨利)',
+                'sec5_title': '即刻加入，搶佔綠能動態護膚藍海', 'sec5_desc': '不論您是實體沙龍業主、美容創業家，ESSZENBIO 的透明分潤與中央金流將是您最堅實的後盾。', 'sec5_btn': '聯繫品牌招商團隊',
+                'footer_copy': '© 2026 ESSZENBIO 生醫科技股份有限公司. All Rights Reserved.',
+                'modal_title': '品牌諮詢專案已啟動', 'modal_desc': '招商團隊將於 24 小時內與您聯繫，提供專屬合規加盟合約範本。', 'modal_btn': '確認',
+                'p1_full_name': '[源] 前導精華液', 'p2_full_name': '[潤] 前導精華油', 'p3_full_name': '[丰] 蜜潤精華露',
+                'p4_full_name': '[澤] 水漾精華露', 'p5_full_name': '[炁] 臻萃精華露', 'p6_full_name': '[蘊] 鎏光潤澤精華油',
+                'type_base': '基底', 'type_active': '活性'
+            },
+            'zh-CN': {
+                'hero_tag': '商业模型与生态链接：实务与利润体系',
+                'hero_title': 'ESSZENBIO <br><span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">从技术代差到市场获利的深度转化</span>',
+                'hero_desc': '打破传统化妆品压货痛点，透过「源+润」基底与「高活性精华」的分离架构，以极少 SKU 现场「瞬时乳化」生成专属护肤品。用透明可见的利润公式，确保经销商享有扎实的 25% 高毛利！',
+                'eco_title': 'ESSZENBIO 生态系统', 'eco_sub': '三大科技与经营优势',
+                'eco_b1_t': '仿生', 'eco_b1_s': '角质渗透', 'eco_b2_t': '100K', 'eco_b2_s': '入门储值', 'eco_b3_t': '25%', 'eco_b3_s': '扎实毛利',
+                'nav_1': '1. 产品机制与科学佐证', 'nav_3': '3. 经销/代理利润试算器',
+                'sec1_title': '产品机制与科学佐证', 'sec1_desc': '科学实证数据为基底，点击下方「科学与配方解析」查看作用机转与效能条状图。',
+                'sci_btn': '科学实证与机转解析', 'sci_proof': '功效提升实证', 'msrp_label': '建议 MSRP',
+                'p1_tag': '基底前锋 (30ml)', 'p1_func': '解锁角质·开启通道', 'p1_name': '前导精华液', 'p1_desc': '油水乳化系统前锋，负责修复地基，整理传导通道。',
+                'p1_sci_t1': '<i class="fa-solid fa-droplet text-blue-500 mr-1"></i> 解锁角质僵局，仿生启动先锋', 
+                'p1_sci_l1': '<strong>浸润与捕捉：</strong>微分子玻尿酸利用极小分子量特性，迅速钻入干燥的细胞间隙。', 
+                'p1_sci_l2': '<strong>渗透压调节：</strong>AQUALANCE™ 进入角质层，调节细胞内外渗透平衡，促使细胞「主动吸水」。', 
+                'p1_sci_l3': '<strong>开通传导通道：</strong>配合甘草精粹沁凉修护，角质层从干硬转软弹，将紊乱路径整理为平滑渗透窗口。',
+                'p1_sci_sum': '<strong>使命：</strong>确保随后加入的每一滴 [润] 或功效精华，都能跨越屏障障碍，精准抵达生理需求点。',
+                'p1_bar1': '角质柔软度提升', 'p1_bar2': '瞬时补水力', 'p1_bar3': '后续成分吸收倍率',
+
+                'p2_tag': '基底结构 (30ml)', 'p2_func': '脂质重塑·锁水封存', 'p2_name': '前导精华油', 'p2_desc': '确保结构稳定的油。唯有屏障稳固，活性成分才能深层抵达。',
+                'p2_sci_t1': '<i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> 仿生脂质重建，重塑砖墙屏障', 
+                'p2_sci_l1': '<strong>亲肤性融合：</strong>原生橄榄油具极佳生理相容性，迅速铺展，中和干燥屏障表面张力。', 
+                'p2_sci_l2': '<strong>脂质水泥填补：</strong>植物来源神经酰胺如「锁扣」般，将松散角质层重新胶合。', 
+                'p2_sci_l3': '<strong>琥珀色封存膜：</strong>形成微光保护膜，大幅降低经皮水分流失 (TEWL)。',
+                'p2_sci_sum': '<strong>用法：</strong>与 [源] 在掌心揉搓 5–8 秒乳化后贴敷，掌温催化油水融合，活性成分精准穿透。', 
+                'p2_bar1': '屏障物理强度提升', 'p2_bar2': '封存锁水力', 'p2_bar3': '水分流失降低率 (TEWL)',
+
+                'px_tag': '高端活性 (15ml)',
+                'p3_func': '赋活亮采·深层修护', 'p3_name': '蜜润精华露', 'p3_desc': '透过生理接力机制，实现由内而外的鲜活感。',
+                'p3_sci_t1': '<i class="fa-solid fa-bolt text-amber-500 mr-1"></i> 生理接力赛：精准导航修护', 
+                'p3_sci_l1': '<strong>深层赋活核心：</strong>在「仿生通道」中，高能精华无阻穿越表皮，直达基底。',
+                'p3_sci_l2': '<strong>紧密连结强化：</strong>黄金王浆酸启动修复，提升细胞紧密连结表现，从根源提升防御力。',
+                'p3_sci_l3': '<strong>应激中和：</strong>沙棘多酚中和环境氧化压力。',
+                'p3_sci_sum': '<strong>核心成分：</strong>黄金王浆酸 · 水解蜂王浆小分子胜肽 · 沙棘全果萃取。',
+                'p3_bar1': '渗透路径开通率', 'p3_bar2': '屏障结构修复率', 'p3_bar3': '深层赋活效率',
+
+                'p4_func': '澄净透亮·双效净白', 'p4_name': '水漾精华露', 'p4_desc': '深层抑制与表层重建联手，实现肌肤水漾发光感。',
+                'p4_sci_t1': '<i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> 双效澄净透亮接力', 
+                'p4_sci_l1': '<strong>传明酸天然抑黑：</strong>直达基底层，从源头稳定肤色，抑制黑色素活动。',
+                'p4_sci_l2': '<strong>王浆酸结构强化：</strong>强化细胞紧密连结 (TJs)，确保充分吸收，达成深层修护。',
+                'p4_sci_sum': '<strong>用法：</strong>掌心取 源+润各适量(1:1)，滴入 1-2 滴泽精华，揉搓乳化，由内向外轻推。',
+                'p4_bar1': '黑色素稳定率', 'p4_bar2': '屏障透亮能级', 'p4_bar3': '传明酸渗透增幅',
+
+                'p5_func': '时光修护·抚平纹理', 'p5_name': '臻萃精华露', 'p5_desc': '双胜肽协同机制，从结构根源解决细纹与松弛。',
+                'p5_sci_t1': '<i class="fa-solid fa-dna text-purple-500 mr-1"></i> 双胜肽精准修护系统', 
+                'p5_sci_l1': '<strong>肌底环境稳定：</strong>人参皂苷CK水解微分子胜肽，微小分子轻易穿透通道，改善肤质。',
+                'p5_sci_l2': '<strong>深层结构修护：</strong>专利 Matrixyl 五胜肽直达基底连接处，传递自建修护讯号。',
+                'p5_sci_l3': '<strong>协同效益：</strong>维持稳定与深层支撑并进，强化结构弹性表现。',
+                'p5_bar1': '结构支撑稳定率', 'p5_bar2': '纹理改善度', 'p5_bar3': '胜肽渗透增幅',
+
+                'p6_func': '鎏光滋养·脂质补给', 'p6_name': '鎏光润泽精华油', 'p6_desc': '针对极干缺损肌肤，锁住岁月润泽，重现琥珀光辉。',
+                'p6_sci_t1': '<i class="fa-solid fa-leaf text-orange-500 mr-1"></i> 深层脂质补给机制', 
+                'p6_sci_l1': '<strong>极致补给：</strong>沙棘 Omega-7 珍稀脂肪酸，精准补充因干旱流失的细胞间脂质。',
+                'p6_sci_l2': '<strong>隐形保护膜：</strong>植物固醇封锁补充成效，赋予长效深层滋养。',
+                'p6_sci_l3': '<strong>琥珀光泽：</strong>天然抗氧化能量让熟龄肌肤散发温润健康光辉。',
+                'p6_bar1': '细胞间脂质补充率', 'p6_bar2': '深层滋润抵达效能', 'p6_bar3': '锁水保护效率',
+
+                'vp_title': '分离式乳化架构：1＋1 ＞ 10', 
+                'vp_desc': '传统品牌必须针对各种肤况库存数十种乳液，造成经销商沉重库存与过期风险。ESSZENBIO 仅需维持<strong>「源」</strong>与<strong>「润」</strong>两大基底，配合四款针对性<strong>活性精华</strong>，消费者现场瞬时乳化，极大化经销商 SKU 效率！',
+                'vp_box1': '经销商 SKU 库存比', 'vp_box3': '大幅释放流动资金',
+                'sec3_title': '经销商双轨利润实战模拟器', 'sec3_desc': '自由切换【实体备货】或【无本代发】，清晰拆解每一块钱流向：',
+                's3_step1': '步骤一：选择合作阶段',
+                's3_b1_t': '1. 实体进货模式 (首批与再进货)', 's3_b1_d': '自行承担进货成本<br>结算拨回：您的进货本金 + 实打实 25% 毛利',
+                's3_b2_t': '2. 无本代发模式 (零囤货)', 's3_b2_d': '免压资金、免包货出货<br>扣除成本的10%作为代理商后勤费，其余全拿！',
+                's3_step2': '步骤二：调整预期销售数量', 's3_btn_test': '单套测试', 's3_btn_100k': '标准进货量',
+                'c_title': '利润公式揭密',
+                'phase1_label': '实体进货模式', 'phase2_label': '无本代发模式',
+                'c_1': '① 终端消费者总支付 (MSRP)', 'c_2': '② 扣除：平台云端系统费', 'c_2_s': 'MSRP × 10% (代理代收转付)',
+                'c_net': '可分配利润池 (① - ②)', 'c_3': '③ 经销商进货成本', 'c_3_s': '利润池 / 1.25',
+                'c_4': '④ 经销商扎实毛利 (25%)', 'c_4_s': '利润池 - 进货成本', 'c_5': '无本代发：代理后勤费', 'c_5_s': '经销进货成本 × 10%',
+                'payout_desc1': '拨付总额 (退本金 + 25% 毛利)', 'payout_desc2': '无本实拿净拨款 (已扣物流费)',
+                'net_title1': '经销商进销毛利 (实拿)', 'net_title2': '经销商纯利润 (无本净利)',
+                'sec5_title': '即刻加入，抢占绿能动态护肤蓝海', 'sec5_desc': '不论您是实体沙龙业主、美容创业家，ESSZENBIO 的透明分润与中央金流将是您最坚实的后盾。', 'sec5_btn': '联系品牌招商团队',
+                'footer_copy': '© 2026 ESSZENBIO 生医科技股份有限公司. All Rights Reserved.',
+                'modal_title': '品牌咨询专案已启动', 'modal_desc': '招商团队将于 24 小时内与您联系，提供专属合规加盟合约范本。', 'modal_btn': '确认',
+                'p1_full_name': '[源] 前导精华液', 'p2_full_name': '[润] 前导精华油', 'p3_full_name': '[丰] 蜜润精华露',
+                'p4_full_name': '[泽] 水漾精华露', 'p5_full_name': '[炁] 臻萃精华露', 'p6_full_name': '[蕴] 鎏光润泽精华油',
+                'type_base': '基底', 'type_active': '活性'
+            },
+            'en': {
+                'hero_tag': 'Business Model & Ecosystem: Practice & Profit',
+                'hero_title': 'ESSZENBIO <br><span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">Deep Conversion from Tech Advantage to Market Profit</span>',
+                'hero_desc': 'Breaking traditional inventory pain points. With our "AQUA+OLEA" base and active essences separated structure, create customized skincare via "instant emulsion" on-site. Enjoy a solid 25% profit margin with our transparent formula!',
+                'eco_title': 'ESSZENBIO Ecosystem', 'eco_sub': 'Top 3 Tech & Biz Advantages',
+                'eco_b1_t': 'Bionic', 'eco_b1_s': 'Penetration', 'eco_b2_t': '100K', 'eco_b2_s': 'Entry Deposit', 'eco_b3_t': '25%', 'eco_b3_s': 'Solid Margin',
+                'nav_1': '1. Products & Science', 'nav_3': '3. Profit Calculator',
+                'sec1_title': 'Product Mechanism & Science', 'sec1_desc': 'Backed by scientific data. Click "Scientific Evidence" below to view the mechanism.',
+                'sci_btn': 'Scientific Evidence', 'sci_proof': 'Efficacy Evidence', 'msrp_label': 'MSRP',
+                'p1_tag': 'Base Vanguard (30ml)', 'p1_func': 'Unlock Cuticle · Open Channels', 'p1_name': 'Pre-Essence Liquid', 'p1_desc': 'The vanguard of oil-water emulsification, repairs foundation and clears pathways.',
+                'p1_sci_t1': '<i class="fa-solid fa-droplet text-blue-500 mr-1"></i> Unlock Cuticle Deadlock, Bionic Pioneer', 
+                'p1_sci_l1': '<strong>Infiltration & Capture:</strong> Micro-hyaluronic acid utilizes its tiny molecular weight to rapidly penetrate dry intercellular gaps.', 
+                'p1_sci_l2': '<strong>Osmotic Regulation:</strong> AQUALANCE™ enters the stratum corneum to balance intra/extracellular osmosis, promoting active hydration.', 
+                'p1_sci_l3': '<strong>Opening Channels:</strong> Combined with cooling licorice extract, it softens the stratum corneum, creating a smooth penetration window.',
+                'p1_sci_sum': '<strong>Mission:</strong> Ensure subsequent drops of [OLEA] or active essences cross the barrier to accurately reach physiological needs.',
+                'p1_bar1': 'Cuticle Softness Boost', 'p1_bar2': 'Instant Hydration', 'p1_bar3': 'Subsequent Absorption Rate',
+
+                'p2_tag': 'Base Structure (30ml)', 'p2_func': 'Lipid Remodel · Lock Moisture', 'p2_name': 'Pre-Essence Oil', 'p2_desc': 'Ensures structural stability. Active ingredients can only reach deep if the barrier is firm.',
+                'p2_sci_t1': '<i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> Bionic Lipid Reconstruction', 
+                'p2_sci_l1': '<strong>Skin-friendly fusion:</strong> Native olive oil has excellent biocompatibility, spreading rapidly to neutralize dry surface tension.', 
+                'p2_sci_l2': '<strong>Lipid cement filling:</strong> Plant-derived ceramides act as a "lock", regluing the loose stratum corneum.', 
+                'p2_sci_l3': '<strong>Amber seal:</strong> Forms a micro-light protective film, greatly reducing Transepidermal Water Loss (TEWL).',
+                'p2_sci_sum': '<strong>Usage:</strong> Rub with [AQUA] in palms for 5-8s to emulsify, apply to face. Heat catalyzes oil-water fusion.', 
+                'p2_bar1': 'Barrier Strength Boost', 'p2_bar2': 'Lock Moisture Efficiency', 'p2_bar3': 'TEWL Reduction Rate',
+
+                'px_tag': 'High Active (15ml)',
+                'p3_func': 'Revitalize · Deep Repair', 'p3_name': 'Nectar Essence', 'p3_desc': 'Achieves a fresh glow from inside out via physiological relay.',
+                'p3_sci_t1': '<i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Physiological Relay: Precise Repair', 
+                'p3_sci_l1': '<strong>Deep Revitalization:</strong> High-energy essence passes seamlessly through the epidermis straight to the basal layer.',
+                'p3_sci_l2': '<strong>Tight junction enhancement:</strong> Royal jelly acid activates repair, enhancing cell tight junctions (TJs).',
+                'p3_sci_l3': '<strong>Stress neutralization:</strong> Sea buckthorn polyphenols neutralize environmental oxidative stress.',
+                'p3_sci_sum': '<strong>Core ingredients:</strong> Royal Jelly Acid · Hydrolyzed Royal Jelly Peptide · Sea Buckthorn Extract.',
+                'p3_bar1': 'Penetration Pathway Rate', 'p3_bar2': 'Barrier Structure Repair', 'p3_bar3': 'Deep Revitalization Efficiency',
+
+                'p4_func': 'Clear & Bright · Dual Whitening', 'p4_name': 'Aqua Essence', 'p4_desc': 'Deep inhibition and surface reconstruction for glowing skin.',
+                'p4_sci_t1': '<i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> Dual-action Clear & Bright', 
+                'p4_sci_l1': '<strong>Tranexamic acid:</strong> Reaches the basal layer to stabilize skin tone and inhibit melanin activity at the source.',
+                'p4_sci_l2': '<strong>Structure strengthening:</strong> Enhances cell tight junctions to ensure full absorption and deep repair.',
+                'p4_sci_sum': '<strong>Usage:</strong> Mix AQUA+OLEA (1:1), add 1-2 drops of Aqua Essence, emulsify, gently apply outwards.',
+                'p4_bar1': 'Melanin Stability', 'p4_bar2': 'Barrier Brightness Level', 'p4_bar3': 'Tranexamic Penetration Boost',
+
+                'p5_func': 'Time Repair · Smooth Texture', 'p5_name': 'Extract Essence', 'p5_desc': 'Dual peptide synergy targets root structures to solve fine lines.',
+                'p5_sci_t1': '<i class="fa-solid fa-dna text-purple-500 mr-1"></i> Dual Peptide Precise Repair', 
+                'p5_sci_l1': '<strong>Basal environment stability:</strong> Ginsenoside CK hydrolyzed micro-peptides easily penetrate channels to improve texture.',
+                'p5_sci_l2': '<strong>Deep structure repair:</strong> Patented Matrixyl pentapeptide reaches the basal junction to transmit repair signals.',
+                'p5_sci_l3': '<strong>Synergistic benefits:</strong> Maintains stability and deep support simultaneously, enhancing elasticity.',
+                'p5_bar1': 'Structural Support Stability', 'p5_bar2': 'Texture Improvement', 'p5_bar3': 'Peptide Penetration Boost',
+
+                'p6_func': 'Glow Nourish · Lipid Supply', 'p6_name': 'Luminous Essence Oil', 'p6_desc': 'For extremely dry skin, locks in moisture and restores amber glow.',
+                'p6_sci_t1': '<i class="fa-solid fa-leaf text-orange-500 mr-1"></i> Deep Lipid Supply Mechanism', 
+                'p6_sci_l1': '<strong>Ultimate supply:</strong> Rare Omega-7 from sea buckthorn accurately replenishes lost intercellular lipids.',
+                'p6_sci_l2': '<strong>Invisible protective film:</strong> Phytosterols lock in the replenishing effect, providing long-lasting nourishment.',
+                'p6_sci_l3': '<strong>Amber glow:</strong> Natural antioxidant energy gives mature skin a warm, healthy glow.',
+                'p6_bar1': 'Intercellular Lipid Replenishment', 'p6_bar2': 'Deep Moisture Efficacy', 'p6_bar3': 'Moisture Lock Protection',
+
+                'vp_title': 'Separated Emulsion Architecture: 1+1 > 10', 
+                'vp_desc': 'Traditional brands stock dozens of lotions. ESSZENBIO only requires <strong>AQUA</strong> & <strong>OLEA</strong> bases, plus 4 <strong>active essences</strong> for instant customized emulsion, maximizing your SKU efficiency!',
+                'vp_box1': 'Distributor SKU Ratio', 'vp_box3': 'Massive Capital Release',
+                'sec3_title': 'Dual-Track Profit Simulator', 'sec3_desc': 'Switch between [Stock Mode] and [Drop-shipping Mode] to see your exact cash flow:',
+                's3_step1': 'Step 1: Choose Phase',
+                's3_b1_t': '1. Stock Mode (Wholesale)', 's3_b1_d': 'Bear your own inventory.<br>Payout: Your Capital + 25% Pure Margin',
+                's3_b2_t': '2. Drop-shipping Mode', 's3_b2_d': 'Zero inventory.<br>Deduct 10% logistics fee, keep the rest as pure profit!',
+                's3_step2': 'Step 2: Adjust Sales Qty', 's3_btn_test': 'Single Test', 's3_btn_100k': 'Standard Batch',
+                'c_title': 'Profit Formula',
+                'phase1_label': 'Stock Mode', 'phase2_label': 'Drop-shipping Mode',
+                'c_1': '① Total Consumer Payment (MSRP)', 'c_2': '② Deduct: Cloud Platform Fee', 'c_2_s': 'MSRP × 10% (Agent Collection)',
+                'c_net': 'Distributable Profit Pool (① - ②)', 'c_3': '③ Distributor Cost', 'c_3_s': 'Profit Pool / 1.25',
+                'c_4': '④ Distributor Solid Margin (25%)', 'c_4_s': 'Profit Pool - Dist. Cost', 'c_5': 'Drop-shipping Logistics Fee', 'c_5_s': 'Distributor Cost × 10%',
+                'payout_desc1': 'Total Payout (Capital + 25% Margin)', 'payout_desc2': 'Net Payout (Logistics Deducted)',
+                'net_title1': 'Net Margin Profit', 'net_title2': 'Pure Profit (Zero-Cost)',
+                'sec5_title': 'Join Now, Capture the Blue Ocean', 'sec5_desc': 'ESSZENBIO\'s transparent profit sharing is your strongest backing.', 'sec5_btn': 'Contact Brand Team',
+                'footer_copy': '© 2026 ESSZENBIO Biomedical Technology Co., Ltd. All Rights Reserved.',
+                'modal_title': 'Consultation Initiated', 'modal_desc': 'Our team will contact you within 24h with custom contracts.', 'modal_btn': 'Confirm',
+                'p1_full_name': '[AQUA] Pre-Essence', 'p2_full_name': '[OLEA] Pre-Oil', 'p3_full_name': '[PLENA] Nectar',
+                'p4_full_name': '[ROSIDA] Aqua', 'p5_full_name': '[Qi] Extract', 'p6_full_name': '[AUREA] Luminous',
+                'type_base': 'Base', 'type_active': 'Active'
+            },
+            'vi': {
+                'hero_tag': 'Mô hình Kinh doanh & Hệ sinh thái',
+                'hero_title': 'ESSZENBIO <br><span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">Chuyển đổi lợi thế Công nghệ thành Lợi nhuận</span>',
+                'hero_desc': 'Phá vỡ nỗi đau tồn kho truyền thống. Với cấu trúc tách biệt "Nước + Dầu", nhũ tương hóa tức thì để tạo ra mỹ phẩm độc quyền. Lợi nhuận gộp 25% minh bạch!',
+                'eco_title': 'Hệ sinh thái ESSZENBIO', 'eco_sub': '3 Ưu điểm Công nghệ',
+                'eco_b1_t': 'Sinh học', 'eco_b1_s': 'Thẩm thấu', 'eco_b2_t': '100K', 'eco_b2_s': 'Vốn khởi điểm', 'eco_b3_t': '25%', 'eco_b3_s': 'Lợi nhuận',
+                'nav_1': '1. Sản phẩm & Khoa học', 'nav_3': '3. Máy tính Lợi nhuận',
+                'sec1_title': 'Cơ chế Sản phẩm & Khoa học', 'sec1_desc': 'Dựa trên dữ liệu khoa học. Nhấp vào "Bằng chứng Khoa học" để xem chi tiết.',
+                'sci_btn': 'Bằng chứng Khoa học', 'sci_proof': 'Hiệu quả', 'msrp_label': 'MSRP',
+                'p1_tag': 'Lớp Nền (30ml)', 'p1_func': 'Mở khóa lớp sừng', 'p1_name': 'Tinh chất Tiền đạo', 'p1_desc': 'Tiên phong hệ nhũ tương nước-dầu, phục hồi nền móng.',
+                'p1_sci_t1': '<i class="fa-solid fa-droplet text-blue-500 mr-1"></i> Mở khóa lớp sừng, Tiên phong', 
+                'p1_sci_l1': '<strong>Thẩm thấu & Nắm bắt:</strong> Axit hyaluronic vi phân tử thâm nhập nhanh vào các khoảng trống tế bào khô.', 
+                'p1_sci_l2': '<strong>Điều hòa thẩm thấu:</strong> AQUALANCE™ cân bằng áp suất nội/ngoại bào, thúc đẩy tế bào "chủ động hút nước".', 
+                'p1_sci_l3': '<strong>Mở khóa kênh:</strong> Chiết xuất cam thảo làm mát và phục hồi, chuyển hóa lớp sừng từ khô cứng sang mềm mại.',
+                'p1_sci_sum': '<strong>Sứ mệnh:</strong> Đảm bảo tinh chất thấm sâu chính xác qua lớp màng rào cản.',
+                'p1_bar1': 'Làm mềm lớp sừng', 'p1_bar2': 'Cấp ẩm tức thì', 'p1_bar3': 'Tỷ lệ hấp thụ tiếp theo',
+
+                'p2_tag': 'Cấu trúc Nền (30ml)', 'p2_func': 'Tái tạo Lipid', 'p2_name': 'Dầu Tiền đạo', 'p2_desc': 'Đảm bảo cấu trúc ổn định cho tinh chất thẩm thấu.',
+                'p2_sci_t1': '<i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> Tái tạo Lipid sinh học', 
+                'p2_sci_l1': '<strong>Tương thích da:</strong> Dầu oliu nguyên bản sinh học dàn trải nhanh, trung hòa sức căng bề mặt.', 
+                'p2_sci_l2': '<strong>Lấp đầy ceramide:</strong> Hoạt động như "ổ khóa", gắn kết lại lớp sừng lỏng lẻo.', 
+                'p2_sci_l3': '<strong>Màng hổ phách:</strong> Hình thành lớp màng bảo vệ, giảm đáng kể sự mất nước (TEWL).',
+                'p2_sci_sum': '<strong>Cách dùng:</strong> Xoa cùng [Nước] trong lòng bàn tay 5-8s để nhũ tương hóa, áp lên da.', 
+                'p2_bar1': 'Độ cứng cáp rào cản', 'p2_bar2': 'Khả năng khóa ẩm', 'p2_bar3': 'Giảm mất nước (TEWL)',
+
+                'px_tag': 'Hoạt tính Cao (15ml)',
+                'p3_func': 'Phục hồi & Sáng da', 'p3_name': 'Tinh chất Mật', 'p3_desc': 'Tỏa sáng từ trong ra ngoài nhờ cơ chế tiếp sức.',
+                'p3_sci_t1': '<i class="fa-solid fa-bolt text-amber-500 mr-1"></i> Tiếp sức sinh lý', 
+                'p3_sci_l1': '<strong>Phục hồi sâu:</strong> Tinh chất năng lượng cao đi qua lớp biểu bì đến tận lớp đáy.',
+                'p3_sci_l2': '<strong>Tăng cường liên kết:</strong> Axit sữa ong chúa kích hoạt phục hồi, củng cố hàng rào phòng thủ.',
+                'p3_sci_l3': '<strong>Trung hòa căng thẳng:</strong> Polyphenol hắc mai biển trung hòa áp lực oxy hóa.',
+                'p3_sci_sum': '<strong>Thành phần:</strong> Axit sữa ong chúa · Peptide nhỏ · Chiết xuất hắc mai biển.',
+                'p3_bar1': 'Mở đường thẩm thấu', 'p3_bar2': 'Phục hồi cấu trúc màng', 'p3_bar3': 'Hiệu quả phục hồi sâu',
+
+                'p4_func': 'Trắng sáng kép', 'p4_name': 'Tinh chất Nước', 'p4_desc': 'Ức chế melanin sâu, tái tạo bề mặt cho da sáng ngời.',
+                'p4_sci_t1': '<i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> Trắng sáng & Trong trẻo kép', 
+                'p4_sci_l1': '<strong>Axit Tranexamic:</strong> Tiến tới lớp đáy để ổn định tông màu da, ức chế melanin từ gốc.',
+                'p4_sci_l2': '<strong>Củng cố cấu trúc:</strong> Tăng cường liên kết tế bào đảm bảo hấp thụ tối đa.',
+                'p4_sci_sum': '<strong>Cách dùng:</strong> Trộn AQUA+OLEA (1:1), thêm 1-2 giọt Tinh chất Nước, nhũ tương hóa.',
+                'p4_bar1': 'Ổn định melanin', 'p4_bar2': 'Mức độ sáng trong', 'p4_bar3': 'Tăng cường Tranexamic',
+
+                'p5_func': 'Phục hồi thời gian', 'p5_name': 'Tinh chất Chiết xuất', 'p5_desc': 'Cơ chế hiệp đồng peptide kép giải quyết nếp nhăn.',
+                'p5_sci_t1': '<i class="fa-solid fa-dna text-purple-500 mr-1"></i> Phục hồi chính xác với Peptide kép', 
+                'p5_sci_l1': '<strong>Ổn định lớp đáy:</strong> Vi peptide thủy phân Ginsenoside CK dễ dàng thâm nhập cải thiện kết cấu.',
+                'p5_sci_l2': '<strong>Phục hồi cấu trúc sâu:</strong> Pentapeptide Matrixyl độc quyền truyền tín hiệu tự phục hồi.',
+                'p5_sci_l3': '<strong>Hiệu quả hiệp đồng:</strong> Vừa ổn định vừa hỗ trợ sâu, tăng cường độ đàn hồi.',
+                'p5_bar1': 'Độ ổn định cấu trúc', 'p5_bar2': 'Cải thiện nếp nhăn', 'p5_bar3': 'Tăng cường Peptide',
+
+                'p6_func': 'Nuôi dưỡng phát sáng', 'p6_name': 'Dầu tinh chất Hổ phách', 'p6_desc': 'Dành cho da cực khô, phục hồi vẻ sáng bóng.',
+                'p6_sci_t1': '<i class="fa-solid fa-leaf text-orange-500 mr-1"></i> Cơ chế cung cấp Lipid sâu', 
+                'p6_sci_l1': '<strong>Cung cấp tối đa:</strong> Omega-7 quý hiếm từ hắc mai biển bổ sung lipid gian bào đã mất.',
+                'p6_sci_l2': '<strong>Màng bảo vệ vô hình:</strong> Phytosterol khóa chặt độ ẩm, nuôi dưỡng sâu dài lâu.',
+                'p6_sci_l3': '<strong>Sáng bóng hổ phách:</strong> Năng lượng chống oxy hóa tự nhiên mang lại vẻ rạng rỡ khỏe mạnh.',
+                'p6_bar1': 'Tỷ lệ bổ sung Lipid', 'p6_bar2': 'Hiệu quả dưỡng ẩm sâu', 'p6_bar3': 'Hiệu quả khóa ẩm',
+
+                'vp_title': 'Cấu trúc Nhũ tương Tách biệt: 1+1 > 10', 
+                'vp_desc': 'Thương hiệu truyền thống cần hàng chục loại kem. ESSZENBIO chỉ cần 2 nền + 4 hoạt chất, tối đa hóa hiệu quả SKU!',
+                'vp_box1': 'Tỷ lệ Tồn kho SKU', 'vp_box3': 'Giải phóng Vốn lớn',
+                'sec3_title': 'Mô phỏng Lợi nhuận Kép', 'sec3_desc': 'Chuyển đổi giữa [Nhập sỉ] hoặc [Dropship] để xem dòng tiền:',
+                's3_step1': 'Bước 1: Chọn Chế độ',
+                's3_b1_t': '1. Chế độ Nhập sỉ', 's3_b1_d': 'Tự chịu tồn kho.<br>Nhận lại: Vốn + 25% Lợi nhuận thuần',
+                's3_b2_t': '2. Chế độ Dropship', 's3_b2_d': 'Không tồn kho.<br>Trừ 10% phí hậu cần, nhận toàn bộ phần còn lại!',
+                's3_step2': 'Bước 2: Chỉnh số lượng', 's3_btn_test': 'Kiểm tra 1 Bộ', 's3_btn_100k': 'Gói sỉ chuẩn',
+                'c_title': 'Công thức Lợi nhuận',
+                'phase1_label': 'Chế độ Nhập sỉ', 'phase2_label': 'Chế độ Dropship',
+                'c_1': '① Tổng khách thanh toán (MSRP)', 'c_2': '② Trừ: Phí nền tảng Đám mây', 'c_2_s': 'MSRP × 10%',
+                'c_net': 'Quỹ Lợi nhuận (① - ②)', 'c_3': '③ Vốn Nhập hàng', 'c_3_s': 'Quỹ Lợi nhuận / 1.25',
+                'c_4': '④ Lợi nhuận Gộp (25%)', 'c_4_s': 'Quỹ Lợi nhuận - Vốn Nhập', 'c_5': 'Phí Hậu cần Dropship', 'c_5_s': 'Vốn Nhập × 10%',
+                'payout_desc1': 'Tổng chi trả (Vốn + 25% Lãi)', 'payout_desc2': 'Chi trả Thuần (Đã trừ phí)',
+                'net_title1': 'Lợi nhuận Thực nhận', 'net_title2': 'Lợi nhuận Ròng (Dropship)',
+                'sec5_title': 'Tham gia ngay, Đón đầu Đại dương xanh', 'sec5_desc': 'Phân chia lợi nhuận minh bạch của ESSZENBIO là hậu thuẫn vững chắc nhất của bạn.', 'sec5_btn': 'Liên hệ Đội ngũ',
+                'footer_copy': '© 2026 ESSZENBIO. Bảo lưu mọi quyền.',
+                'modal_title': 'Đã khởi tạo Tư vấn', 'modal_desc': 'Đội ngũ sẽ liên hệ trong 24h với hợp đồng độc quyền.', 'modal_btn': 'Xác nhận',
+                'p1_full_name': '[AQUA] Tinh chất Tiền đạo', 'p2_full_name': '[OLEA] Dầu Tiền đạo', 'p3_full_name': '[PLENA] Tinh chất Mật',
+                'p4_full_name': '[ROSIDA] Tinh chất Nước', 'p5_full_name': '[Qi] Chiết xuất', 'p6_full_name': '[AUREA] Hổ phách',
+                'type_base': 'Nền', 'type_active': 'Hoạt tính'
+            },
+            'th': {
+                'hero_tag': 'โมเดลธุรกิจและระบบนิเวศ',
+                'hero_title': 'ESSZENBIO <br><span class="text-brand-goldlight text-2xl md:text-4xl font-medium tracking-wide">เปลี่ยนเทคโนโลยีเป็นผลกำไรมหาศาล</span>',
+                'hero_desc': 'ทำลายข้อจำกัดสต็อกสินค้า ด้วยระบบ "AQUA+OLEA" และเอสเซนส์เข้มข้น ผสมสดใหม่เพื่อลูกค้าแต่ละราย กำไรขั้นต้น 25% ชัดเจน!',
+                'eco_title': 'ระบบนิเวศ ESSZENBIO', 'eco_sub': '3 ข้อได้เปรียบหลัก',
+                'eco_b1_t': 'ชีวภาพ', 'eco_b1_s': 'การซึมซาบ', 'eco_b2_t': '100K', 'eco_b2_s': 'ทุนเริ่มต้น', 'eco_b3_t': '25%', 'eco_b3_s': 'กำไรสุทธิ',
+                'nav_1': '1. ผลิตภัณฑ์และวิทยาศาสตร์', 'nav_3': '3. เครื่องคำนวณกำไร',
+                'sec1_title': 'กลไกและวิทยาศาสตร์', 'sec1_desc': 'อ้างอิงจากข้อมูลวิทยาศาสตร์ คลิก "หลักฐานทางวิทยาศาสตร์" ด้านล่าง',
+                'sci_btn': 'หลักฐานทางวิทยาศาสตร์', 'sci_proof': 'ประสิทธิภาพ', 'msrp_label': 'MSRP',
+                'p1_tag': 'พื้นฐาน (30ml)', 'p1_func': 'เปิดเซลล์ผิว', 'p1_name': 'พรี-เอสเซนส์', 'p1_desc': 'ผู้นำระบบอิมัลชันน้ำและน้ำมัน ฟื้นฟูรากฐานและเปิดทาง',
+                'p1_sci_t1': '<i class="fa-solid fa-droplet text-blue-500 mr-1"></i> เปิดผิวอย่างล้ำลึก', 
+                'p1_sci_l1': '<strong>การซึมซาบ:</strong> ไฮยาลูรอนขนาดไมโครซึมลึกรวดเร็วเข้าสู่เซลล์ผิวที่แห้ง', 
+                'p1_sci_l2': '<strong>ปรับสมดุล:</strong> AQUALANCE™ ปรับสมดุลแรงดันออสโมซิสในเซลล์', 
+                'p1_sci_l3': '<strong>เปิดทาง:</strong> สารสกัดจากชะเอมเทศช่วยให้ผิวอ่อนนุ่ม เปิดทางให้สารบำรุง',
+                'p1_sci_sum': '<strong>ภารกิจ:</strong> มั่นใจว่าเอสเซนส์จะซึมลึกสู่ผิวได้อย่างแม่นยำและเต็มประสิทธิภาพ',
+                'p1_bar1': 'ผิวนุ่มขึ้น', 'p1_bar2': 'ความชุ่มชื้นทันที', 'p1_bar3': 'อัตราการดูดซึม',
+
+                'p2_tag': 'โครงสร้างพื้นฐาน (30ml)', 'p2_func': 'สร้างชั้นไขมัน·ล็อคความชุ่มชื้น', 'p2_name': 'พรี-ออยล์', 'p2_desc': 'ล็อคความชุ่มชื้นเพื่อเสริมเกราะป้องกันผิว',
+                'p2_sci_t1': '<i class="fa-solid fa-shield-halved text-emerald-500 mr-1"></i> เสริมสร้างเกราะป้องกันผิว', 
+                'p2_sci_l1': '<strong>เข้ากับผิว:</strong> น้ำมันมะกอกชีวภาพปรับสภาพผิว ลดความตึงผิว', 
+                'p2_sci_l2': '<strong>เติมเต็มเซราไมด์:</strong> ซ่อมแซมและประสานชั้นผิวที่หลุดลอก', 
+                'p2_sci_l3': '<strong>ล็อคผิว:</strong> ฟิล์มปกป้องช่วยลดการสูญเสียน้ำ (TEWL)',
+                'p2_sci_sum': '<strong>วิธีใช้:</strong> ถูด้วย [AQUA] ในมือ 5-8 วินาที แล้วทาลงบนผิว', 
+                'p2_bar1': 'เกราะผิวแข็งแรงขึ้น', 'p2_bar2': 'ประสิทธิภาพการล็อคความชุ่มชื้น', 'p2_bar3': 'ลดการสูญเสียน้ำ (TEWL)',
+
+                'px_tag': 'ประสิทธิภาพสูง (15ml)',
+                'p3_func': 'ฟื้นบำรุงล้ำลึก', 'p3_name': 'เนคต้าร์ เอสเซนส์', 'p3_desc': 'ส่งต่อสารบำรุงล้ำลึกสู่ผิวชั้นใน',
+                'p3_sci_t1': '<i class="fa-solid fa-bolt text-amber-500 mr-1"></i> ซ่อมแซมแม่นยำ', 
+                'p3_sci_l1': '<strong>บำรุงล้ำลึก:</strong> เอสเซนส์พลังงานสูงทะลุชั้นผิวไปถึงฐานผิว',
+                'p3_sci_l2': '<strong>เสริมการยึดเกาะ:</strong> รอยัลเจลลี่แอซิดช่วยเพิ่มความแข็งแรงของเซลล์',
+                'p3_sci_l3': '<strong>ลดความเครียดผิว:</strong> โพลีฟีนอลจากซีบัคธอร์นช่วยต่อต้านอนุมูลอิสระ',
+                'p3_sci_sum': '<strong>ส่วนผสมหลัก:</strong> รอยัลเจลลี่แอซิด · เปปไทด์ขนาดเล็ก · สารสกัดซีบัคธอร์น',
+                'p3_bar1': 'อัตราการเปิดทางซึมซาบ', 'p3_bar2': 'การซ่อมแซมโครงสร้างผิว', 'p3_bar3': 'ประสิทธิภาพการบำรุงล้ำลึก',
+
+                'p4_func': 'กระจ่างใส', 'p4_name': 'อควา เอสเซนส์', 'p4_desc': 'ลดเม็ดสีเมลานินเพื่อผิวกระจ่างใส',
+                'p4_sci_t1': '<i class="fa-solid fa-sparkles text-cyan-500 mr-1"></i> ผิวกระจ่างใสแบบคู่', 
+                'p4_sci_l1': '<strong>ลดเมลานิน:</strong> กรดทราเนซามิกเข้าควบคุมเม็ดสีจากต้นตอ',
+                'p4_sci_l2': '<strong>เสริมโครงสร้าง:</strong> เพิ่มประสิทธิภาพการดูดซึมเพื่อการซ่อมแซมล้ำลึก',
+                'p4_sci_sum': '<strong>วิธีใช้:</strong> ผสม AQUA+OLEA (1:1) และหยดอควาเอสเซนส์ 1-2 หยด',
+                'p4_bar1': 'ความเสถียรของเม็ดสี', 'p4_bar2': 'ระดับความกระจ่างใส', 'p4_bar3': 'การเพิ่มขึ้นของการซึมซาบ',
+
+                'p5_func': 'ลดริ้วรอย', 'p5_name': 'เอ็กซ์แทรค เอสเซนส์', 'p5_desc': 'เปปไทด์คู่ช่วยลดเลือนริ้วรอยจากโครงสร้างราก',
+                'p5_sci_t1': '<i class="fa-solid fa-dna text-purple-500 mr-1"></i> ซ่อมแซมด้วยเปปไทด์คู่', 
+                'p5_sci_l1': '<strong>ฟื้นฟูรากผิว:</strong> จินเซนโนไซด์เปปไทด์ช่วยปรับปรุงผิวจากภายใน',
+                'p5_sci_l2': '<strong>ซ่อมแซมล้ำลึก:</strong> Matrixyl ลิขสิทธิ์เฉพาะส่งสัญญาณให้ผิวซ่อมแซมตัวเอง',
+                'p5_sci_l3': '<strong>ประโยชน์ร่วมกัน:</strong> รักษาความสมดุลและเพิ่มความยืดหยุ่น',
+                'p5_bar1': 'ความเสถียรของโครงสร้างผิว', 'p5_bar2': 'การปรับปรุงริ้วรอย', 'p5_bar3': 'การดูดซึมเปปไทด์',
+
+                'p6_func': 'บำรุงโกลว์', 'p6_name': 'ลูมินัส ออยล์', 'p6_desc': 'สำหรับผิวแห้งมาก ล็อคความชุ่มชื้นและคืนความเปล่งปลั่ง',
+                'p6_sci_t1': '<i class="fa-solid fa-leaf text-orange-500 mr-1"></i> เติมเต็มไขมันล้ำลึก', 
+                'p6_sci_l1': '<strong>เติมเต็มขีดสุด:</strong> Omega-7 จากซีบัคธอร์นเติมเต็มไขมันในผิว',
+                'p6_sci_l2': '<strong>ฟิล์มปกป้อง:</strong> ไฟโตสเตอรอลล็อคความชุ่มชื้นยาวนาน',
+                'p6_sci_l3': '<strong>ผิวเปล่งประกาย:</strong> สารต้านอนุมูลอิสระให้ผิวดูสุขภาพดี',
+                'p6_bar1': 'การเติมเต็มไขมันระหว่างเซลล์', 'p6_bar2': 'ประสิทธิภาพการบำรุงล้ำลึก', 'p6_bar3': 'ประสิทธิภาพการล็อคความชุ่มชื้น',
+
+                'vp_title': 'ระบบแยกอิมัลชัน: 1+1 > 10', 
+                'vp_desc': 'ไม่ต้องสต็อกโลชั่นหลายสิบสูตร ใช้แค่ 2 พื้นฐาน + 4 เอสเซนส์ ลดสต็อก เพิ่มกำไร!',
+                'vp_box1': 'สัดส่วนสต็อก SKU', 'vp_box3': 'ปลดปล่อยเงินทุน',
+                'sec3_title': 'เครื่องจำลองกำไร', 'sec3_desc': 'เลือกโหมด [สต็อก] หรือ [ดรอปชิป] เพื่อดูกระแสเงินสด:',
+                's3_step1': 'ขั้นตอนที่ 1: เลือกโหมด',
+                's3_b1_t': '1. โหมดสต็อกสินค้า', 's3_b1_d': 'รับผิดชอบสต็อกเอง<br>รับเงินคืน: ทุน + กำไร 25%',
+                's3_b2_t': '2. โหมดดรอปชิป', 's3_b2_d': 'ไม่ต้องสต็อก<br>หัก 10% ค่าโลจิสติกส์ รับกำไรล้วนๆ!',
+                's3_step2': 'ขั้นตอนที่ 2: ปรับจำนวนขาย', 's3_btn_test': 'ทดสอบ 1 ชุด', 's3_btn_100k': 'แพ็คเกจมาตรฐาน',
+                'c_title': 'สูตรกำไร',
+                'phase1_label': 'โหมดสต็อกสินค้า', 'phase2_label': 'โหมดดรอปชิป',
+                'c_1': '① ยอดชำระจากลูกค้า (MSRP)', 'c_2': '② หัก: ค่าระบบคลาวด์', 'c_2_s': 'MSRP × 10%',
+                'c_net': 'กลุ่มกำไรจัดสรร (① - ②)', 'c_3': '③ ต้นทุนสินค้า', 'c_3_s': 'กลุ่มกำไร / 1.25',
+                'c_4': '④ กำไรขั้นต้น (25%)', 'c_4_s': 'กลุ่มกำไร - ต้นทุน', 'c_5': 'ค่าโลจิสติกส์ดรอปชิป', 'c_5_s': 'ต้นทุนสินค้า × 10%',
+                'payout_desc1': 'ยอดรวมจ่าย (ทุน + กำไร)', 'payout_desc2': 'รับสุทธิ (หักโลจิสติกส์แล้ว)',
+                'net_title1': 'กำไรสุทธิ', 'net_title2': 'กำไรล้วน (ดรอปชิป)',
+                'sec5_title': 'เข้าร่วมตอนนี้ เป็นผู้นำตลาด', 'sec5_desc': 'ระบบแบ่งกำไรโปร่งใสคือผู้สนับสนุนที่ดีที่สุดของคุณ', 'sec5_btn': 'ติดต่อทีมแบรนด์',
+                'footer_copy': '© 2026 ESSZENBIO สงวนลิขสิทธิ์',
+                'modal_title': 'เริ่มการปรึกษาแล้ว', 'modal_desc': 'ทีมงานจะติดต่อกลับภายใน 24 ชม. พร้อมสัญญา', 'modal_btn': 'ยืนยัน',
+                'p1_full_name': '[AQUA] พรี-เอสเซนส์', 'p2_full_name': '[OLEA] พรี-ออยล์', 'p3_full_name': '[PLENA] เนคต้าร์',
+                'p4_full_name': '[ROSIDA] อควา', 'p5_full_name': '[Qi] เอ็กซ์แทรค', 'p6_full_name': '[AUREA] ลูมินัส',
+                'type_base': 'พื้นฐาน', 'type_active': 'แอคทีฟ'
+            }
+        };
+
+        // --- STATE ---
+        let currentLang = 'zh-TW';
+        let currentPhase = 'p1';
+        
+        const exchangeRates = {
+            'zh-TW': { symbol: 'NT$ ', rate: 1, decimal: 0 },
+            'zh-CN': { symbol: '¥ ', rate: 1/4.7, decimal: 0 },
+            'en': { symbol: '$ ', rate: 1/32, decimal: 0 },
+            'vi': { symbol: '$ ', rate: 1/32, decimal: 0 },
+            'th': { symbol: '$ ', rate: 1/32, decimal: 0 }
+        };
+
+        const products = {
+            p1: { nameKey: "p1_full_name", msrp: 1680, qty: 0, img: "源.jpg", typeKey: "type_base" },
+            p2: { nameKey: "p2_full_name", msrp: 1980, qty: 0, img: "潤.jpg", typeKey: "type_base" },
+            p3: { nameKey: "p3_full_name", msrp: 3680, qty: 0, img: "丰.jpg", typeKey: "type_active" },
+            p4: { nameKey: "p4_full_name", msrp: 2980, qty: 0, img: "澤.jpg", typeKey: "type_active" },
+            p5: { nameKey: "p5_full_name", msrp: 3680, qty: 0, img: "炁.jpg", typeKey: "type_active" },
+            p6: { nameKey: "p6_full_name", msrp: 2980, qty: 0, img: "蘊.jpg", typeKey: "type_active" }
+        };
+
+        // --- FUNCTIONS ---
+        function formatMoney(amountNTD) {
+            const info = exchangeRates[currentLang];
+            const converted = Math.round(amountNTD * info.rate);
+            return `${info.symbol}${converted.toLocaleString(undefined, {minimumFractionDigits: info.decimal, maximumFractionDigits: info.decimal})}`;
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = i18n[lang];
+            
+            // Translate all data-i18n elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) {
+                    el.innerHTML = t[key];
+                }
+            });
+
+            // Toggle Taiwan specific sections (TW-Only)
+            const isTW = (lang === 'zh-TW');
+            document.querySelectorAll('.tw-only').forEach(el => {
+                el.style.display = isTW ? '' : 'none';
+            });
+
+            // Update static prices embedded in HTML
+            document.querySelectorAll('.dynamic-price').forEach(el => {
+                const basePrice = parseFloat(el.getAttribute('data-base'));
+                el.innerHTML = formatMoney(basePrice);
+            });
+
+            renderProductList();
+            updateUI();
+        }
+
+        function toggleAccordion(id) {
+            const panel = document.getElementById(id);
+            const btn = panel.previousElementSibling;
+            document.querySelectorAll('.science-panel').forEach(p => {
+                if(p.id !== id && p.classList.contains('open')) {
+                    p.classList.remove('open');
+                    p.previousElementSibling.classList.remove('open');
+                }
+            });
+            if (panel.classList.contains('open')) {
+                panel.classList.remove('open');
+                btn.classList.remove('open');
+            } else {
+                panel.classList.add('open');
+                btn.classList.add('open');
+            }
+        }
+
+        function renderProductList() {
+            const container = document.getElementById('product-list-container');
+            container.innerHTML = '';
+            for (let pId in products) {
+                const p = products[pId];
+                const typeText = i18n[currentLang][p.typeKey];
+                const nameText = i18n[currentLang][p.nameKey];
+                
+                // Color badges based on original type
+                const badgeColor = p.typeKey === 'type_base' ? 'bg-brand-900 text-brand-gold' : 'bg-brand-gold text-brand-900';
+                
+                const html = `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 border border-gray-100 rounded-xl hover:border-brand-300 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gray-200 overflow-hidden shrink-0 border border-gray-200">
+                                <img src="${p.img}" alt="${nameText}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/100/E6EFEA/0F2E23?text=${nameText.charAt(1)}'">
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-1.5 mb-0.5">
+                                    <span class="text-[9px] font-black px-1.5 py-0.5 rounded leading-none ${badgeColor}">${typeText}</span>
+                                    <span class="text-sm font-bold text-brand-900">${nameText}</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500 font-mono font-bold">MSRP ${formatMoney(p.msrp)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 bg-white rounded-lg p-1 border border-gray-200 shadow-sm shrink-0">
+                            <button onclick="adjustQty('${pId}', -1)" class="w-7 h-7 rounded bg-gray-50 hover:bg-gray-100 text-slate-600 font-bold transition-colors">-</button>
+                            <span id="qty-${pId}" class="w-8 text-center font-black text-sm text-brand-900">${p.qty}</span>
+                            <button onclick="adjustQty('${pId}', 1)" class="w-7 h-7 rounded bg-gray-50 hover:bg-gray-100 text-slate-600 font-bold transition-colors">+</button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', html);
+            }
+        }
+
+        function resetToStandardSet(multiplier) {
+            if (!multiplier) multiplier = 8.18;
+            for (let pId in products) {
+                if (multiplier === 8.18) {
+                    products[pId].qty = 8.18;
+                } else {
+                    products[pId].qty = Math.round(multiplier);
+                }
+            }
+            updateUI();
+        }
+
+        function adjustQty(pId, change) {
+            if (products[pId].qty % 1 !== 0) {
+                products[pId].qty = Math.round(products[pId].qty);
+            }
+            products[pId].qty = Math.max(0, products[pId].qty + change);
+            updateUI();
+        }
+
+        function selectPhase(phase) {
+            currentPhase = phase;
+            document.querySelectorAll('.phase-btn').forEach(btn => {
+                btn.classList.remove('border-brand-gold', 'bg-brand-100/50');
+                btn.classList.add('border-gray-100');
+            });
+            const activeBtn = document.getElementById(`btn-${phase}`);
+            activeBtn.classList.remove('border-gray-100');
+            activeBtn.classList.add('border-brand-gold', 'bg-brand-100/50');
+            updateUI();
+        }
+
+        function updateUI() {
+            // Update individual Qty displays
+            for (let pId in products) {
+                let val = products[pId].qty;
+                const qtyEl = document.getElementById(`qty-${pId}`);
+                if (qtyEl) {
+                    qtyEl.innerText = (val % 1 === 0) ? val : val.toFixed(2);
+                }
+            }
+
+            // Core Mathematics (Calculate in base NTD)
+            let rawMSRP = 0;
+            for (let pId in products) {
+                rawMSRP += products[pId].qty * products[pId].msrp;
+            }
+
+            let platformFee = rawMSRP * 0.10;
+            let netPool = rawMSRP - platformFee;
+            let distCost = netPool / 1.25; 
+            let distProfit = netPool - distCost; 
+
+            let agentOpFee = 0;
+            let payoutAmt = 0;
+            let netProfit = 0;
+
+            const rowGoodsCost = document.getElementById('row-goods-cost');
+            const rowAgentOpFee = document.getElementById('row-agent-op-fee');
+            const labelActivePhase = document.getElementById('label-active-phase');
+            const labelPayoutDesc = document.getElementById('label-payout-desc');
+            const labelNetProfitTitle = document.getElementById('label-net-profit-title');
+            const calcBaseProfit = document.getElementById('calc-base-profit');
+
+            // Apply translations dynamically for calculation labels
+            const t = i18n[currentLang];
+
+            if (currentPhase === 'p1') {
+                labelActivePhase.innerHTML = t['phase1_label'];
+                labelPayoutDesc.innerHTML = t['payout_desc1'];
+                labelNetProfitTitle.innerHTML = t['net_title1'];
+                
+                rowGoodsCost.classList.remove('hidden');
+                rowAgentOpFee.classList.add('hidden');
+                
+                payoutAmt = distCost + distProfit;
+                netProfit = distProfit; 
+                calcBaseProfit.innerText = `+ ${formatMoney(distProfit)}`;
+            } else if (currentPhase === 'p2b') {
+                labelActivePhase.innerHTML = t['phase2_label'];
+                labelPayoutDesc.innerHTML = t['payout_desc2'];
+                labelNetProfitTitle.innerHTML = t['net_title2'];
+                
+                rowGoodsCost.classList.add('hidden'); 
+                rowAgentOpFee.classList.remove('hidden');
+                
+                agentOpFee = distCost * 0.10; 
+                payoutAmt = distProfit - agentOpFee; 
+                netProfit = payoutAmt;
+                
+                calcBaseProfit.innerText = `+ ${formatMoney(distProfit)}`;
+            }
+
+            // Update UI formatting
+            document.getElementById('calc-raw-msrp').innerText = formatMoney(rawMSRP);
+            document.getElementById('calc-platform-fee').innerText = `- ${formatMoney(platformFee)}`;
+            document.getElementById('calc-net-pool').innerText = formatMoney(netPool);
+            
+            if(currentPhase === 'p1') {
+                document.getElementById('calc-goods-cost').innerText = formatMoney(distCost);
+            }
+            if(currentPhase === 'p2b') {
+                document.getElementById('calc-agent-op-fee').innerText = `- ${formatMoney(agentOpFee)}`;
+            }
+            
+            document.getElementById('calc-payout-amt').innerText = formatMoney(payoutAmt);
+
+            const netProfitDom = document.getElementById('calc-net-profit');
+            netProfitDom.innerText = formatMoney(netProfit);
+            
+            if (netProfit >= 0) {
+                netProfitDom.className = 'text-3xl font-black text-green-400 font-mono drop-shadow-md';
+            } else {
+                netProfitDom.className = 'text-3xl font-black text-red-400 font-mono drop-shadow-md';
+            }
+        }
+
+        function showContactModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+        }
+        function hideContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+        }
+
+        // Initialize
+        window.onload = function() {
+            changeLanguage('zh-TW'); // Sets initial language, renders list, and updates UI
+            resetToStandardSet(8.18); // Default stock volume
+        }
+    </script>
+</body>
+</html>
